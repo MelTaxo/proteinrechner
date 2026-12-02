@@ -1,0 +1,2478 @@
+<!DOCTYPE html>
+<html lang="de"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#0f172a">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Protein">
+  <meta name="application-name" content="Protein">
+  <title>Protein-Rechner v23</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='112' fill='%230f172a'/%3E%3Crect x='24' y='24' width='464' height='464' rx='92' fill='%231e293b' stroke='%2338bdf8' stroke-width='12'/%3E%3Cpath d='M288 72L136 280h112l-24 160 152-208H264z' fill='%2310b981'/%3E%3C/svg%3E">
+  <link rel="apple-touch-icon" id="appleTouchIcon" href="">
+  <link rel="manifest" id="pwaManifestLink" href="data:application/manifest+json;charset=utf-8,%7B%22name%22%3A%22Protein-Rechner%20v23%22%2C%22short_name%22%3A%22Protein%22%2C%22start_url%22%3A%22.%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%230f172a%22%2C%22theme_color%22%3A%22%230f172a%22%2C%22orientation%22%3A%22portrait%22%2C%22icons%22%3A%5B%7B%22src%22%3A%22data%3Aimage%2Fsvg%2Bxml%2C%253Csvg%2520xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%2520viewBox%3D%270%25200%2520512%2520512%27%253E%253Crect%2520width%3D%27512%27%2520height%3D%27512%27%2520rx%3D%27112%27%2520fill%3D%27%25230f172a%27%2F%253E%253Crect%2520x%3D%2724%27%2520y%3D%2724%27%2520width%3D%27464%27%2520height%3D%27464%27%2520rx%3D%2792%27%2520fill%3D%27%25231e293b%27%2520stroke%3D%27%252338bdf8%27%2520stroke-width%3D%2712%27%2F%253E%253Cpath%2520d%3D%27M288%252072L136%2520280h112l-24%2520160%2520152-208H264z%27%2520fill%3D%27%252310b981%27%2F%253E%253C%2Fsvg%253E%22%2C%22sizes%22%3A%22512x512%22%2C%22type%22%3A%22image%2Fsvg%2Bxml%22%2C%22purpose%22%3A%22any%20maskable%22%7D%5D%7D">
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --card-alt: #263349;
+      --border: #334155;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --amber: #f59e0b;
+      --green: #10b981;
+      --blue: #3b82f6;
+      --purple: #a78bfa;
+      --danger: #ef4444;
+      --accent: #38bdf8;
+    }
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+    body {
+      margin: 0;
+      padding: 0 0 36px 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.4;
+    }
+
+    /* COMPACT STICKY DASHBOARD HEADER */
+    .sticky-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(15, 23, 42, 0.97);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: 7px 10px 6px 10px;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+    }
+    .header-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 5px;
+      gap: 6px;
+    }
+    .app-title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      min-width: 0;
+    }
+    .app-title {
+      font-size: 0.88rem;
+      font-weight: 800;
+      color: var(--text);
+      white-space: nowrap;
+    }
+    .version-badge {
+      background: var(--blue);
+      color: #fff;
+      font-size: 0.63rem;
+      padding: 1px 6px;
+      border-radius: 999px;
+      font-weight: 700;
+    }
+    .date-badge {
+      font-size: 0.68rem;
+      color: var(--muted);
+      font-weight: 600;
+      background: var(--card);
+      border: 1px solid var(--border);
+      padding: 1px 6px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .header-toggles {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      flex-wrap: nowrap;
+    }
+    .toggle-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      padding: 3px 7px;
+      border-radius: 999px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      cursor: pointer;
+      user-select: none;
+      color: var(--muted);
+      transition: all 0.18s ease;
+      white-space: nowrap;
+    }
+    .toggle-pill input {
+      display: none;
+    }
+    .toggle-pill.checked-green {
+      border-color: var(--green);
+      background: rgba(16, 185, 129, 0.18);
+      color: #6ee7b7;
+    }
+    .toggle-pill.checked-blue {
+      border-color: var(--accent);
+      background: rgba(56, 189, 248, 0.18);
+      color: #7dd3fc;
+    }
+    .toggle-pill.checked-purple {
+      border-color: var(--purple);
+      background: rgba(167, 139, 250, 0.18);
+      color: #ddd6fe;
+    }
+    .fs-btn {
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      border-radius: 999px;
+      padding: 3px 6px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      cursor: pointer;
+      line-height: 1.1;
+    }
+    .fs-btn:active {
+      background: var(--blue);
+      color: #fff;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 1.25fr 0.85fr;
+      gap: 5px;
+      margin-bottom: 5px;
+    }
+    .stat-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 4px 5px;
+      text-align: center;
+    }
+    .stat-label {
+      font-size: 0.6rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.25px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .stat-val {
+      font-size: 1.02rem;
+      font-weight: 800;
+      line-height: 1.15;
+    }
+    .stat-sub {
+      font-size: 0.62rem;
+      color: var(--muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .progress-row {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      margin-bottom: 5px;
+    }
+    .progress-wrap {
+      flex: 1;
+      height: 6px;
+      background: var(--card);
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+    .progress-bar {
+      height: 100%;
+      width: 0%;
+      background: var(--amber);
+      transition: width 0.25s ease, background-color 0.25s ease;
+    }
+    .pct-chip {
+      font-size: 0.66rem;
+      color: var(--muted);
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    /* Compact Health Bar (tap to toggle tip) */
+    .health-bar-btn {
+      width: 100%;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 4px 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.7rem;
+    }
+    .health-bar-btn.tip-border-good { border-color: rgba(16, 185, 129, 0.45); }
+    .health-bar-btn.tip-border-warn { border-color: rgba(245, 158, 11, 0.55); }
+    .health-bar-btn.tip-border-danger { border-color: rgba(239, 68, 68, 0.65); }
+    .health-inline {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .health-inline span strong {
+      font-weight: 800;
+    }
+    .health-toggle-icon {
+      font-size: 0.68rem;
+      color: var(--muted);
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .health-tip {
+      margin-top: 5px;
+      font-size: 0.71rem;
+      padding: 5px 8px;
+      border-radius: 8px;
+      background: rgba(56, 189, 248, 0.09);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      color: #cbd5e1;
+      line-height: 1.35;
+      display: none;
+    }
+    .health-tip.open {
+      display: block;
+    }
+    .health-tip.tip-good {
+      background: rgba(16, 185, 129, 0.12);
+      border-color: rgba(16, 185, 129, 0.35);
+      color: #a7f3d0;
+    }
+    .health-tip.tip-warn {
+      background: rgba(245, 158, 11, 0.12);
+      border-color: rgba(245, 158, 11, 0.35);
+      color: #fde68a;
+    }
+    .health-tip.tip-danger {
+      background: rgba(239, 68, 68, 0.14);
+      border-color: rgba(239, 68, 68, 0.4);
+      color: #fecaca;
+    }
+
+    /* MAIN CONTAINER */
+    .container {
+      max-width: 600px;
+      margin: 0 auto;
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    /* DAY CHANGE BANNER */
+    .day-banner {
+      display: none;
+      background: rgba(245, 158, 11, 0.13);
+      border: 1px solid rgba(245, 158, 11, 0.5);
+      border-radius: 12px;
+      padding: 10px 12px;
+      color: #fde68a;
+      font-size: 0.8rem;
+    }
+    .day-banner-text {
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+    .day-banner-actions {
+      display: flex;
+      gap: 8px;
+    }
+    .day-banner-actions .btn {
+      flex: 1;
+      padding: 7px 10px;
+      font-size: 0.78rem;
+    }
+
+    /* QUICK SEARCH CARD */
+    .search-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+    }
+    .search-input-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+    .search-input {
+      width: 100%;
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 8px 32px 8px 10px;
+      font-size: 0.86rem;
+      font-family: inherit;
+    }
+    .search-input:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+    .search-clear {
+      position: absolute;
+      right: 6px;
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      font-size: 1.05rem;
+      font-weight: 700;
+      cursor: pointer;
+      padding: 4px 6px;
+      display: none;
+    }
+    .search-results {
+      margin-top: 7px;
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      max-height: 290px;
+      overflow-y: auto;
+    }
+    .search-res-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      background: var(--card-alt);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 8px;
+    }
+    .search-res-info {
+      min-width: 0;
+      flex: 1;
+    }
+    .search-res-name {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text);
+      line-height: 1.25;
+    }
+    .search-res-meta {
+      font-size: 0.69rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+    .search-res-actions {
+      display: flex;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+    .search-add-btn {
+      background: var(--green);
+      color: #052e16;
+      border: none;
+      border-radius: 7px;
+      padding: 5px 9px;
+      font-size: 0.76rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .search-add-half {
+      background: rgba(56, 189, 248, 0.2);
+      color: #7dd3fc;
+      border: 1px solid rgba(56, 189, 248, 0.4);
+      border-radius: 7px;
+      padding: 5px 7px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .search-toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 7px;
+      font-size: 0.72rem;
+      color: var(--muted);
+    }
+    .link-btn {
+      background: none;
+      border: none;
+      color: var(--accent);
+      font-size: 0.72rem;
+      font-weight: 700;
+      cursor: pointer;
+      padding: 2px 4px;
+      font-family: inherit;
+    }
+
+    /* COLLAPSIBLE CARDS */
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+    .card-header {
+      width: 100%;
+      background: transparent;
+      border: none;
+      padding: 11px 13px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      color: var(--accent);
+      font-family: inherit;
+      text-align: left;
+    }
+    .card-header-left {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      min-width: 0;
+    }
+    .card-header-right {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-shrink: 0;
+    }
+    .card-subtitle {
+      font-size: 0.72rem;
+      color: var(--muted);
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    .card-subtitle.has-val {
+      color: #6ee7b7;
+      background: rgba(16, 185, 129, 0.14);
+      border: 1px solid rgba(16, 185, 129, 0.32);
+      padding: 1px 7px;
+      border-radius: 999px;
+    }
+    .chevron {
+      font-size: 0.8rem;
+      color: var(--muted);
+      transition: transform 0.2s ease;
+      display: inline-block;
+    }
+    .card.collapsed .chevron {
+      transform: rotate(-90deg);
+    }
+    .card-body {
+      padding: 0 13px 13px 13px;
+      border-top: 1px solid rgba(255, 255, 255, 0.05);
+    }
+    .card.collapsed .card-body {
+      display: none;
+    }
+    .card-static {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 13px;
+    }
+    .card-static-title {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+
+    /* Rows & Inputs */
+    .item-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      gap: 10px;
+    }
+    .item-row:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+    .item-info {
+      flex: 1;
+      min-width: 0;
+    }
+    .item-name {
+      font-size: 0.86rem;
+      font-weight: 600;
+    }
+    .item-meta {
+      font-size: 0.72rem;
+      color: var(--muted);
+    }
+    .item-controls {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-shrink: 0;
+    }
+    input[type="number"], input[type="text"], select, textarea {
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 8px;
+      font-size: 0.83rem;
+      font-family: inherit;
+    }
+    input[type="number"] {
+      width: 62px;
+      text-align: center;
+      font-weight: 700;
+    }
+    .slot-row select {
+      flex: 1;
+      width: 100%;
+      min-width: 0;
+      font-size: 0.75rem;
+      padding: 6px 6px;
+    }
+    .slot-row select option {
+      font-size: 0.75rem;
+      background: var(--bg);
+      color: var(--text);
+    }
+    .slot-row select optgroup {
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--accent);
+      background: #0b1120;
+    }
+    .egg-select {
+      margin-top: 4px;
+      padding: 4px 7px;
+      font-size: 0.74rem;
+      font-weight: 600;
+      width: 100%;
+      max-width: 235px;
+    }
+    .unit-label {
+      font-size: 0.76rem;
+      color: var(--muted);
+      min-width: 20px;
+    }
+    .step-btn {
+      background: var(--card-alt);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      width: 28px;
+      height: 30px;
+      font-size: 0.98rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0;
+      flex-shrink: 0;
+    }
+    .step-btn:active {
+      background: var(--blue);
+    }
+
+    /* Modular Slots */
+    .slot-block {
+      background: var(--card-alt);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 9px;
+      margin-top: 9px;
+    }
+    .slot-header {
+      font-size: 0.73rem;
+      font-weight: 700;
+      color: var(--muted);
+      text-transform: uppercase;
+      margin-bottom: 6px;
+      display: flex;
+      justify-content: space-between;
+    }
+    .slot-row {
+      display: flex;
+      gap: 4px;
+      align-items: center;
+      margin-bottom: 6px;
+    }
+    .slot-row:last-child {
+      margin-bottom: 0;
+    }
+    .slot-qty {
+      width: 48px !important;
+      padding: 5px 3px !important;
+      font-size: 0.78rem !important;
+    }
+    .add-slot-btn {
+      margin-top: 7px;
+      width: 100%;
+      background: transparent;
+      border: 1px dashed var(--border);
+      color: var(--accent);
+      padding: 6px;
+      border-radius: 8px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .remove-btn {
+      background: rgba(239, 68, 68, 0.15);
+      color: #fca5a5;
+      border: 1px solid rgba(239, 68, 68, 0.3);
+      border-radius: 8px;
+      width: 27px;
+      height: 30px;
+      font-weight: 700;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    /* Quick Buttons */
+    .quick-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-top: 5px;
+    }
+    .q-pill {
+      background: var(--card-alt);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-size: 0.71rem;
+      padding: 3px 8px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .q-pill:active {
+      background: var(--blue);
+    }
+
+    /* Free Input Grid */
+    .free-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 7px;
+      margin-top: 9px;
+    }
+    .free-field {
+      background: var(--card-alt);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 6px 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 5px;
+    }
+    .free-field label {
+      font-size: 0.73rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+    .free-field input {
+      width: 64px;
+    }
+
+    /* Action Buttons */
+    .btn-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    .btn {
+      padding: 10px 11px;
+      border-radius: 10px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      border: 1px solid var(--border);
+      cursor: pointer;
+      text-align: center;
+      background: var(--card-alt);
+      color: var(--text);
+      font-family: inherit;
+    }
+    .btn-primary {
+      background: var(--blue);
+      border-color: var(--blue);
+      color: #fff;
+    }
+    .btn-green {
+      background: var(--green);
+      border-color: var(--green);
+      color: #052e16;
+    }
+    .btn-danger {
+      background: rgba(239, 68, 68, 0.15);
+      border-color: rgba(239, 68, 68, 0.4);
+      color: #fca5a5;
+    }
+    .full-width {
+      grid-column: 1 / -1;
+    }
+    .custom-list {
+      margin-top: 9px;
+      font-size: 0.78rem;
+    }
+    .custom-tag {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: var(--bg);
+      padding: 5px 9px;
+      border-radius: 8px;
+      margin-bottom: 5px;
+      border: 1px solid var(--border);
+      gap: 8px;
+    }
+    .health-info-note {
+      font-size: 0.71rem;
+      color: var(--muted);
+      margin-top: 8px;
+      line-height: 1.4;
+    }
+
+    /* Summary Copy Box */
+    .summary-box {
+      display: none;
+      margin-top: 10px;
+      background: var(--bg);
+      border: 1px solid var(--green);
+      border-radius: 10px;
+      padding: 9px;
+    }
+    .summary-box-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.76rem;
+      color: #6ee7b7;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+    .summary-textarea {
+      width: 100%;
+      min-height: 120px;
+      resize: vertical;
+      font-size: 0.78rem;
+      line-height: 1.4;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 8px;
+      background: var(--card);
+      color: var(--text);
+    }
+    .toast {
+      position: fixed;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--green);
+      color: #052e16;
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.82rem;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.45);
+      display: none;
+      z-index: 999;
+      text-align: center;
+      max-width: 92vw;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- COMPACT STICKY HEADER -->
+  <div class="sticky-header">
+    <div class="header-top">
+      <div class="app-title-wrap">
+        <span class="app-title">⚡ Protein</span>
+        <span class="version-badge">v23</span>
+        <span class="date-badge" id="headerDate">--.--.</span>
+      </div>
+      <div class="header-toggles">
+        <label class="toggle-pill" id="trainingLabel" title="Alltag: 1.900 kcal | Training: 2.250 kcal">
+          <input type="checkbox" id="trainingCheck" onchange="updateAll()">
+          <span id="trainingText">🚶 1.900</span>
+        </label>
+        <label class="toggle-pill" id="creatineLabel" title="Täglich 5g ESN Kreatin-Monohydrat">
+          <input type="checkbox" id="creatineCheck" onchange="updateAll()">
+          <span>⚡ Krea</span>
+        </label>
+        <label class="toggle-pill" id="magnesiumLabel" title="Abends ESN Magnesiumbisglycinat (194 mg)">
+          <input type="checkbox" id="magnesiumCheck" onchange="updateAll()">
+          <span>🌙 Mag</span>
+        </label>
+        <button class="fs-btn" onclick="toggleFullScreen()" title="Vollbild" id="fsBtn">⛶</button>
+      </div>
+    </div>
+
+    <div class="stats-grid">
+      <div class="stat-box">
+        <div class="stat-label">Protein (110–130g)</div>
+        <div class="stat-val" id="totalProt" style="color: var(--amber);">0.0 g</div>
+        <div class="stat-sub" id="protDiff">Noch 110.0 g</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-label" id="kcalTargetLabel">Kcal (Ziel 1.900)</div>
+        <div class="stat-val" id="totalKcal" style="color: var(--text);">0</div>
+        <div class="stat-sub" id="kcalDiff">1900 Puffer</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-label">Iso-Joker</div>
+        <div class="stat-val" id="jokerScoops">4.8</div>
+        <div class="stat-sub">bis 120g</div>
+      </div>
+    </div>
+
+    <div class="progress-row">
+      <div class="progress-wrap">
+        <div class="progress-bar" id="protBar" style="width: 0%; background-color: var(--amber);"></div>
+      </div>
+      <span class="pct-chip" id="pctMsg">0%</span>
+    </div>
+
+    <!-- Compact Health Strip (clickable to toggle tip) -->
+    <button type="button" class="health-bar-btn" id="healthBarBtn" onclick="toggleHealthTip()">
+      <div class="health-inline">
+        <span>🌾 <strong id="totalFiber" style="color: var(--muted);">0 / 30 g</strong></span>
+        <span>🍬 <strong id="totalSugar" style="color: var(--green);">0 g</strong></span>
+      </div>
+      <span class="health-toggle-icon" id="healthToggleIcon">💡 Tipp ▾</span>
+    </button>
+    <div class="health-tip" id="healthTip">💡 Starte deinen Tag – Ballaststoffe &amp; freier Zucker laufen automatisch im Hintergrund mit.</div>
+  </div>
+
+  <div class="container">
+
+    <!-- AUTOMATIC DAY-CHANGE BANNER -->
+    <div class="day-banner" id="dayChangeBanner">
+      <div class="day-banner-text" id="dayChangeText">📅 Neuer Tag erkannt! Deine Werte stammen noch vom Vortag.</div>
+      <div class="day-banner-actions">
+        <button class="btn btn-green" onclick="acceptDayReset()">🔄 Neuen Tag starten</button>
+        <button class="btn" onclick="dismissDayBanner()">Werte behalten</button>
+      </div>
+    </div>
+
+    <!-- QUICK SEARCH BAR -->
+    <div class="search-card">
+      <div class="search-input-wrap">
+        <input type="text" id="quickSearchInput" class="search-input" placeholder="🔍 Schnellsuche: Gericht, Brot, GOAT Bar, Obst sofort hinzufügen..." oninput="handleQuickSearch()" autocomplete="off">
+        <button type="button" class="search-clear" id="searchClearBtn" onclick="clearQuickSearch()">×</button>
+      </div>
+      <div class="search-results" id="searchResults"></div>
+      <div class="search-toolbar">
+        <span id="activeItemsInfo">Tippe zum Suchen oder klappe Bereiche auf</span>
+        <div>
+          <button type="button" class="link-btn" onclick="setAllCards(false)">Alle auf</button>
+          <span>·</span>
+          <button type="button" class="link-btn" onclick="setAllCards(true)">Alle zu</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 1. FRÜHSTÜCK, MILCHPRODUKTE & SUPPLEMENTS -->
+    <div class="card" id="card1">
+      <button type="button" class="card-header" onclick="toggleCard('card1')">
+        <span class="card-header-left">1. Basis, Milchprodukte &amp; Eier</span>
+        <span class="card-header-right">
+          <span class="card-subtitle" id="sub1">0.0 g P | 0 kcal</span>
+          <span class="chevron">▾</span>
+        </span>
+      </button>
+      <div class="card-body">
+        <!-- Skyr -->
+        <div class="item-row">
+          <div class="item-info">
+            <div class="item-name">🥣 Skyr natur</div>
+            <div class="item-meta">11,0 g P / 65 kcal pro 100 g</div>
+            <div class="quick-pills">
+              <button class="q-pill" onclick="setVal('skyrG', 0)">0g</button>
+              <button class="q-pill" onclick="setVal('skyrG', 250)">250g</button>
+              <button class="q-pill" onclick="setVal('skyrG', 300)">300g</button>
+              <button class="q-pill" onclick="setVal('skyrG', 330)">330g</button>
+            </div>
+          </div>
+          <div class="item-controls">
+            <input type="number" id="skyrG" value="0" min="0" step="10" oninput="updateAll()">
+            <span class="unit-label">g</span>
+          </div>
+        </div>
+
+        <!-- Magertopfen -->
+        <div class="item-row">
+          <div class="item-info">
+            <div class="item-name">🥛 Magertopfen</div>
+            <div class="item-meta">12,5 g P / 70 kcal pro 100 g (1/3 Pkg ≈ 85g)</div>
+            <div class="quick-pills">
+              <button class="q-pill" onclick="setVal('topfenG', 0)">0g</button>
+              <button class="q-pill" onclick="setVal('topfenG', 85)">85g (1/3)</button>
+              <button class="q-pill" onclick="setVal('topfenG', 125)">125g (1/2)</button>
+            </div>
+          </div>
+          <div class="item-controls">
+            <input type="number" id="topfenG" value="0" min="0" step="5" oninput="updateAll()">
+            <span class="unit-label">g</span>
+          </div>
+        </div>
+
+        <!-- Cottage Cheese -->
+        <div class="item-row">
+          <div class="item-info">
+            <div class="item-name">🥄 Cottage Cheese (Becher à 200 g)</div>
+            <div class="item-meta">25,0 g P / 180 kcal pro Becher (12,5g/100g)</div>
+          </div>
+          <div class="item-controls">
+            <button class="step-btn" onclick="stepVal('cottageCups', -0.5)">-</button>
+            <input type="number" id="cottageCups" value="0" min="0" step="0.5" oninput="updateAll()">
+            <button class="step-btn" onclick="stepVal('cottageCups', 0.5)">+</button>
+          </div>
+        </div>
+
+        <!-- IsoClear Whey -->
+        <div class="item-row">
+          <div class="item-info">
+            <div class="item-name">🥤 ESN IsoClear Whey (Scoops à 30 g)</div>
+            <div class="item-meta">25,0 g P / 105 kcal pro Scoop</div>
+          </div>
+          <div class="item-controls">
+            <button class="step-btn" onclick="stepVal('isoScoops', -0.5)">-</button>
+            <input type="number" id="isoScoops" value="0" min="0" step="0.5" oninput="updateAll()">
+            <button class="step-btn" onclick="stepVal('isoScoops', 0.5)">+</button>
+          </div>
+        </div>
+
+        <!-- Eier mit Größen-Dropdown (S / M / L) -->
+        <div class="item-row">
+          <div class="item-info">
+            <div class="item-name">🥚 Eier (Größe S / M / L)</div>
+            <select id="eggSize" class="egg-select" onchange="updateAll()">
+              <option value="S">🥚 Größe S (~48g: 5,5g P | 65 kcal)</option>
+              <option value="M" selected>🥚 Größe M (~55g: 6,5g P | 75 kcal)</option>
+              <option value="L">🥚 Größe L (~65g: 7,5g P | 90 kcal)</option>
+            </select>
+          </div>
+          <div class="item-controls">
+            <button class="step-btn" onclick="stepVal('eggCount', -1)">-</button>
+            <input type="number" id="eggCount" value="0" min="0" step="1" oninput="updateAll()">
+            <button class="step-btn" onclick="stepVal('eggCount', 1)">+</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2. MODULARER BROT-, AUFSTRICH- & BELAG-BAUKASTEN -->
+    <div class="card collapsed" id="card2">
+      <button type="button" class="card-header" onclick="toggleCard('card2')">
+        <span class="card-header-left">2. Brot, Aufstrich &amp; Belag</span>
+        <span class="card-header-right">
+          <span class="card-subtitle" id="sub2">0.0 g P | 0 kcal</span>
+          <span class="chevron">▾</span>
+        </span>
+      </button>
+      <div class="card-body">
+        <div class="slot-block">
+          <div class="slot-header"><span>A) Brot &amp; Gebäck (Stück / Scheiben)</span></div>
+          <div id="breadSlotsContainer"></div>
+          <button class="add-slot-btn" onclick="addSlot('bread')">+ Weiteres Brot / Gebäck</button>
+        </div>
+
+        <div class="slot-block">
+          <div class="slot-header"><span>B) Butter, Aufstriche &amp; Pesto (Portionen)</span></div>
+          <div id="spreadSlotsContainer"></div>
+          <button class="add-slot-btn" onclick="addSlot('spread')">+ Weiterer Aufstrich / Butter</button>
+        </div>
+
+        <div class="slot-block">
+          <div class="slot-header"><span>C) Belag: Schinken, Käse &amp; Omelett-Extras</span></div>
+          <div id="toppingSlotsContainer"></div>
+          <button class="add-slot-btn" onclick="addSlot('topping')">+ Weiterer Belag</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3. HAUPTGERICHTE, SALATE & KOCHBUCH -->
+    <div class="card collapsed" id="card3">
+      <button type="button" class="card-header" onclick="toggleCard('card3')">
+        <span class="card-header-left">3. Hauptgerichte, Suppen &amp; Salate</span>
+        <span class="card-header-right">
+          <span class="card-subtitle" id="sub3">0.0 g P | 0 kcal</span>
+          <span class="chevron">▾</span>
+        </span>
+      </button>
+      <div class="card-body">
+        <div class="slot-block">
+          <div class="slot-header"><span>Gericht &amp; Portionsfaktor (1 = voll, 0.5 = halb)</span></div>
+          <div id="mealSlotsContainer"></div>
+          <button class="add-slot-btn" onclick="addSlot('meal')">+ Weiteres Gericht / Salat / Suppe</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 4. KAFFEE-BEGLEITER, MEHLSPEISEN & NASCHEN -->
+    <div class="card collapsed" id="card4">
+      <button type="button" class="card-header" onclick="toggleCard('card4')">
+        <span class="card-header-left">4. Kaffee, Proteinriegel &amp; Naschen</span>
+        <span class="card-header-right">
+          <span class="card-subtitle" id="subSweet">0.0 g P | 0 kcal</span>
+          <span class="chevron">▾</span>
+        </span>
+      </button>
+      <div class="card-body">
+        <div class="slot-block">
+          <div class="slot-header"><span>Proteinriegel / Mehlspeise / Gebäck (Stück)</span></div>
+          <div id="sweetSlotsContainer"></div>
+          <button class="add-slot-btn" onclick="addSlot('sweet')">+ Weitere Nascherei / Riegel / Mehlspeise</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 5. OBST, BEEREN, GEMÜSE & HÜLSENFRÜCHTE -->
+    <div class="card collapsed" id="card5">
+      <button type="button" class="card-header" onclick="toggleCard('card5')">
+        <span class="card-header-left">5. Obst, Beeren, Gemüse &amp; Bohnen</span>
+        <span class="card-header-right">
+          <span class="card-subtitle" id="subProduce">0.0 g P | 0 kcal</span>
+          <span class="chevron">▾</span>
+        </span>
+      </button>
+      <div class="card-body">
+        <div class="slot-block">
+          <div class="slot-header"><span>A) Obst, Beeren &amp; Skyr-Bowl-Extras (Stück / Portion)</span></div>
+          <div id="fruitSlotsContainer"></div>
+          <button class="add-slot-btn" onclick="addSlot('fruit')">+ Weiteres Obst / Bowl-Topping</button>
+        </div>
+
+        <div class="slot-block">
+          <div class="slot-header"><span>B) Gemüse, Hülsenfrüchte &amp; Jause-Beilagen</span></div>
+          <div id="vegSlotsContainer"></div>
+          <button class="add-slot-btn" onclick="addSlot('veg')">+ Weiteres Gemüse / Bohnen</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 6. FREIE KORREKTUR / AUSNAHMEN -->
+    <div class="card collapsed" id="card6">
+      <button type="button" class="card-header" onclick="toggleCard('card6')">
+        <span class="card-header-left">6. Schnelle Zusatz-Eingabe (Frei)</span>
+        <span class="card-header-right">
+          <span class="card-subtitle" id="sub4">0.0 g P | 0 kcal</span>
+          <span class="chevron">▾</span>
+        </span>
+      </button>
+      <div class="card-body">
+        <div class="free-grid">
+          <div class="free-field">
+            <label for="freeProt">⚡ Protein (g)</label>
+            <input type="number" id="freeProt" value="0" step="0.5" oninput="updateAll()">
+          </div>
+          <div class="free-field">
+            <label for="freeKcal">🔥 Kalorien</label>
+            <input type="number" id="freeKcal" value="0" step="10" oninput="updateAll()">
+          </div>
+          <div class="free-field">
+            <label for="freeFiber">🌾 Ballastst. (g)</label>
+            <input type="number" id="freeFiber" value="0" min="0" step="1" oninput="updateAll()">
+          </div>
+          <div class="free-field">
+            <label for="freeSugar">🍬 Fr. Zucker (g)</label>
+            <input type="number" id="freeSugar" value="0" min="0" step="1" oninput="updateAll()">
+          </div>
+        </div>
+        <div class="health-info-note">
+          Für Café, Restaurant oder spontane Snacks (Ballaststoffe &amp; freier Zucker optional).
+        </div>
+      </div>
+    </div>
+
+    <!-- 7. EIGENES GERICHT DAUERHAFT SPEICHERN -->
+    <div class="card collapsed" id="card7">
+      <button type="button" class="card-header" onclick="toggleCard('card7')">
+        <span class="card-header-left">7. Eigenen Baustein fest speichern</span>
+        <span class="card-header-right">
+          <span class="card-subtitle" id="subCustom">0 gespeichert</span>
+          <span class="chevron">▾</span>
+        </span>
+      </button>
+      <div class="card-body">
+        <div style="display:flex; flex-direction:column; gap:8px; margin-top:9px;">
+          <input type="text" id="customName" placeholder="Name (z.B. 🥞 Topfenpalatschinken, 🌯 Wrap...)">
+          <div style="display:grid; grid-template-columns: 1.3fr 1fr 1fr; gap:8px;">
+            <select id="customCat">
+              <option value="meal">Hauptgericht / Salat</option>
+              <option value="sweet">Kaffee, Riegel &amp; Naschen</option>
+              <option value="fruit">Obst &amp; Bowl-Extras</option>
+              <option value="veg">Gemüse &amp; Bohnen</option>
+              <option value="bread">A) Brot / Gebäck</option>
+              <option value="spread">B) Aufstrich / Pesto</option>
+              <option value="topping">C) Belag</option>
+            </select>
+            <input type="number" id="customProt" placeholder="Protein (g)" step="0.5" style="width:100%;">
+            <input type="number" id="customKcal" placeholder="Kalorien" step="5" style="width:100%;">
+          </div>
+          <div style="display:grid; grid-template-columns: 1fr 1fr; gap:8px;">
+            <input type="number" id="customFiber" placeholder="🌾 Ballastst. g (opt.)" step="0.5" style="width:100%;">
+            <input type="number" id="customSugar" placeholder="🍬 Fr. Zucker g (opt.)" step="0.5" style="width:100%;">
+          </div>
+          <button class="btn btn-primary" onclick="addCustomItem()">+ Baustein in Liste speichern</button>
+        </div>
+        <div class="custom-list" id="customListRender"></div>
+      </div>
+    </div>
+
+    <!-- 8. AKTIONEN & EXPORT -->
+    <div class="card-static">
+      <div class="card-static-title">Tagesabschluss &amp; Backup</div>
+      <div class="btn-grid">
+        <button class="btn btn-green" onclick="copySummary()">📋 Bilanz kopieren</button>
+        <button class="btn btn-danger" onclick="resetDay()">🔄 Tag nullen</button>
+        <button class="btn full-width" onclick="exportHTML()">💾 App inkl. eigener Gerichte als HTML speichern</button>
+      </div>
+      <div class="health-info-note">
+        ℹ️ <strong>Gesundheits-Logik:</strong> Ganzes Obst (Apfel, Beeren etc.) und ungesüßte Milchprodukte zählen mit <strong>0 g freiem Zucker</strong>. Gezählt wird nur zugesetzter/freier Zucker (Süßes, Gebäck, Honig, Marmelade, Nutella).
+      </div>
+
+      <!-- Sichtbares Textfeld als 100% verlässliches Backup beim Kopieren -->
+      <div class="summary-box" id="summaryBox" style="display: none;">
+        <div class="summary-box-header">
+          <span id="summaryBoxStatus">✅ In Zwischenablage kopiert:</span>
+          <button class="q-pill" onclick="closeSummaryBox()">Schließen ×</button>
+        </div>
+        <textarea id="summaryTextarea" class="summary-textarea" readonly onclick="this.select()"></textarea>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="toast" id="toast" style="display: none;"></div>
+
+  <script id="appDataScript">
+    // FEST HINTERLEGTE DATENBANK (VERSION 23 - INKL. ESN GOAT BAR, MAGNESIUM-TOGGLE, SCHNELLSUCHE & TAGESWECHSEL)
+    const DEFAULT_DB = {
+      bread: [
+        { id: "none", name: "— Bitte wählen —", p: 0, kcal: 0, f: 0, s: 0 },
+        { id: "walnuss", group: "🍞 Brotscheiben & Toast", name: "🌰🍞 Walnussbrot (1 Scheibe ~40g)", p: 3.5, kcal: 110, f: 2.5, s: 0 },
+        { id: "schwarzbrot", group: "🍞 Brotscheiben & Toast", name: "🍞 Schwarzbrot / Bauernbrot (1 Scheibe ~55g)", p: 4.0, kcal: 125, f: 3.5, s: 0 },
+        { id: "vollkornbrot", group: "🍞 Brotscheiben & Toast", name: "🌾🍞 Vollkornbrot (1 Scheibe ~40g)", p: 3.0, kcal: 85, f: 3.2, s: 0 },
+        { id: "eiweissbrot", group: "🍞 Brotscheiben & Toast", name: "💪🍞 Eiweißbrot (1 Scheibe ~50g)", p: 10.0, kcal: 130, f: 4.5, s: 0 },
+        { id: "toast_vk", group: "🍞 Brotscheiben & Toast", name: "🌾🥪 SPAR Natur*pur Bio-Vollkorntoast (1 Scheibe ~25g)", p: 2.5, kcal: 60, f: 1.8, s: 0.5 },
+        { id: "toastbrot", group: "🍞 Brotscheiben & Toast", name: "🥪 Toastbrot klassisch (1 Scheibe ~28g)", p: 2.5, kcal: 75, f: 0.8, s: 1.5 },
+        { id: "milchbrot", group: "🍞 Brotscheiben & Toast", name: "🍞✨ Milchbrot mit Zucker (1 Scheibe ~40g)", p: 3.0, kcal: 120, f: 1.0, s: 4.5 },
+        { id: "kletzenbrot", group: "🍞 Brotscheiben & Toast", name: "🍐🌰 Kletzenbrot (Feigen, Zibeben, Pinienkerne, 1 Scheibe ~45g)", p: 3.0, kcal: 135, f: 3.6, s: 1.5 },
+        { id: "kornspitz", group: "🥖 Weckerl, Gebäck & Ciabatta", name: "🥖 Kornspitz (1 Stück ~65g)", p: 6.5, kcal: 175, f: 4.5, s: 0.5 },
+        { id: "koerndlweckerl", group: "🥖 Weckerl, Gebäck & Ciabatta", name: "🌾🥯 Körndlweckerl / Vollkornweckerl (1 Stück ~65g)", p: 6.5, kcal: 180, f: 4.5, s: 0.5 },
+        { id: "sesamherzweckerl", group: "🥖 Weckerl, Gebäck & Ciabatta", name: "💛🥯 Sesamvollkornherzweckerl (1 Stück ~70g)", p: 7.0, kcal: 190, f: 5.0, s: 0.5 },
+        { id: "olivenciabatta", group: "🥖 Weckerl, Gebäck & Ciabatta", name: "🫒🥖 Olivenciabatta (1 Stück ~75g)", p: 6.5, kcal: 205, f: 2.0, s: 0.5 },
+        { id: "salzstangerl", group: "🥖 Weckerl, Gebäck & Ciabatta", name: "🥖 Salzstangerl (1 Stück ~60g)", p: 5.5, kcal: 175, f: 1.8, s: 0.5 },
+        { id: "kaisersemmel", group: "🥖 Weckerl, Gebäck & Ciabatta", name: "🥯 Kaisersemmel (1 Stück ~50g)", p: 4.5, kcal: 140, f: 1.5, s: 0.5 },
+        { id: "mohnfloesserl", group: "🥖 Weckerl, Gebäck & Ciabatta", name: "🖤✨ Mohn- / Sesamflösserl (1 Stück ~65g)", p: 6.0, kcal: 195, f: 2.5, s: 0.5 },
+        { id: "joghurtweckerl", group: "🥖 Weckerl, Gebäck & Ciabatta", name: "🥛🥯 Joghurtweckerl (1 Stück ~60g)", p: 5.5, kcal: 165, f: 1.8, s: 1.0 },
+        { id: "laugengebaeck", group: "🥖 Weckerl, Gebäck & Ciabatta", name: "🥨 Laugenbrezel / Laugenstangerl (1 Stück ~75g)", p: 7.0, kcal: 210, f: 2.2, s: 1.0 }
+      ],
+      spread: [
+        { id: "none", name: "— Bitte wählen —", p: 0, kcal: 0, f: 0, s: 0 },
+        { id: "butter", group: "🧈 Butter & Frischkäse", name: "🧈 Butter (Portion ~10g)", p: 0.1, kcal: 75, f: 0, s: 0 },
+        { id: "fitline", group: "🧈 Butter & Frischkäse", name: "💧🥣 Mager-Frischkäse Fitline (~30g)", p: 3.5, kcal: 25, f: 0, s: 0 },
+        { id: "frischkaese", group: "🧈 Butter & Frischkäse", name: "🌿🥣 Frischkäse / Kräuterfrischkäse (~30g)", p: 2.5, kcal: 75, f: 0, s: 0 },
+        { id: "brunch_natur", group: "🧈 Butter & Frischkäse", name: "🥣 Brunch Natur / Klassisch (Portion ~30g)", p: 1.0, kcal: 70, f: 0, s: 0 },
+        { id: "eiaufstrich", group: "🥗 Pikante Aufstriche & Pesto", name: "🥚🥣 Ei- oder Topfenaufstrich (Portion ~35g)", p: 4.5, kcal: 85, f: 0.2, s: 0.5 },
+        { id: "thunfischaufstrich", group: "🥗 Pikante Aufstriche & Pesto", name: "🐟🥣 Thunfischaufstrich (Portion ~35g)", p: 5.5, kcal: 75, f: 0.2, s: 0.5 },
+        { id: "zzu_bohnennuss", group: "🥗 Pikante Aufstriche & Pesto", name: "🫘🥜 Zurück zum Ursprung Bohnen-Nuss-Aufstrich (~30g)", p: 2.5, kcal: 75, f: 1.8, s: 0.5 },
+        { id: "hummus", group: "🥗 Pikante Aufstriche & Pesto", name: "🧆 Hummus (Portion ~25g)", p: 2.0, kcal: 60, f: 1.5, s: 0 },
+        { id: "avocadocreme", group: "🥗 Pikante Aufstriche & Pesto", name: "🥑 Avocadocreme (Salz, Pfeffer, Zitrone ~35g)", p: 0.8, kcal: 65, f: 2.0, s: 0 },
+        { id: "gemueseaufstrich", group: "🥗 Pikante Aufstriche & Pesto", name: "🥕🫑 Gemüseaufstrich (Portion ~30g)", p: 1.5, kcal: 65, f: 1.2, s: 1.0 },
+        { id: "kuerbiskernaufstrich", group: "🥗 Pikante Aufstriche & Pesto", name: "🎃🌱 Kürbiskernaufstrich (Portion ~30g)", p: 2.5, kcal: 95, f: 1.0, s: 0.5 },
+        { id: "liptauer", group: "🥗 Pikante Aufstriche & Pesto", name: "🌶️🥣 Liptauer (Portion ~35g)", p: 2.5, kcal: 110, f: 0.3, s: 0.5 },
+        { id: "pesto_el", group: "🥗 Pikante Aufstriche & Pesto", name: "📖🌿 Pesto alla Genovese selbstgemacht (1 EL ~25g)", p: 3.0, kcal: 130, f: 0.8, s: 0 },
+        { id: "ketchup_senf", group: "🥗 Pikante Aufstriche & Pesto", name: "🍅🌭 Ketchup / Senf / Tomatenmark (~15g für Toast)", p: 0.3, kcal: 20, f: 0.3, s: 2.5 },
+        { id: "erdnussbutter", group: "🍯 Nussmus & Süße Aufstriche", name: "🥜 Erdnussbutter 100% (Portion ~15g / 1 EL)", p: 4.0, kcal: 95, f: 1.3, s: 0 },
+        { id: "mandelmus", group: "🍯 Nussmus & Süße Aufstriche", name: "🌰 Mandelmus (Portion ~15g / 1 EL)", p: 3.5, kcal: 95, f: 1.8, s: 0 },
+        { id: "nutella", group: "🍯 Nussmus & Süße Aufstriche", name: "🍫🌰 Nuss-Nougat-Creme / Nutella (1 EL ~15g)", p: 1.0, kcal: 80, f: 0.5, s: 8.5 },
+        { id: "marillenmarmelade", group: "🍯 Nussmus & Süße Aufstriche", name: "🍑🍯 Marillenmarmelade (Portion ~20g / 1 EL)", p: 0.1, kcal: 55, f: 0.2, s: 10.0 },
+        { id: "honig", group: "🍯 Nussmus & Süße Aufstriche", name: "🍯 Honig (Portion ~15g / 1 EL)", p: 0.0, kcal: 50, f: 0, s: 12.0 }
+      ],
+      topping: [
+        { id: "none", name: "— Bitte wählen —", p: 0, kcal: 0, f: 0, s: 0 },
+        { id: "putenschinken", group: "🍖 Schinken & Wurstaufschnitt", name: "🦃 Putenschinken / Hühnerschinken (1 Blatt ~20g)", p: 4.2, kcal: 20, f: 0, s: 0 },
+        { id: "beinschinken", group: "🍖 Schinken & Wurstaufschnitt", name: "🍖 Beinschinken / Kochschinken (1 Blatt ~20g)", p: 4.0, kcal: 22, f: 0, s: 0 },
+        { id: "rohschinken", group: "🍖 Schinken & Wurstaufschnitt", name: "🥓 Rohschinken / Prosciutto / Karreespeck (1 Blatt ~15g)", p: 4.0, kcal: 38, f: 0, s: 0 },
+        { id: "neuburger", group: "🍖 Schinken & Wurstaufschnitt", name: "🥩 Neuburger (1 dünnes Blatt ~18g)", p: 2.0, kcal: 40, f: 0, s: 0 },
+        { id: "salami", group: "🍖 Schinken & Wurstaufschnitt", name: "🍕🥩 Salami / Kantwurst (1 dünne Scheibe ~12g)", p: 2.5, kcal: 48, f: 0, s: 0 },
+        { id: "leichtkaese", group: "🧀 Käse & Milch-Belag", name: "🧀💧 Leichter Schnittkäse (1 Scheibe ~25g)", p: 7.5, kcal: 65, f: 0, s: 0 },
+        { id: "schnittkaese", group: "🧀 Käse & Milch-Belag", name: "🧀 Gouda / Emmentaler / Bergkäse (1 Scheibe ~25g)", p: 6.5, kcal: 90, f: 0, s: 0 },
+        { id: "toastkaese", group: "🧀 Käse & Milch-Belag", name: "🧀🥪 Schärdinger Toastkäse (1 Scheibe ~20g)", p: 4.5, kcal: 60, f: 0, s: 0 },
+        { id: "feta_50", group: "🧀 Käse & Milch-Belag", name: "🧀🥗 Feta / Schafkäse (Portion ~50g)", p: 8.5, kcal: 135, f: 0, s: 0 },
+        { id: "mozzarella_halb", group: "🧀 Käse & Milch-Belag", name: "⚪🧀 Mozzarella (1/2 Kugel ~62g)", p: 11.5, kcal: 150, f: 0, s: 0 },
+        { id: "camembert", group: "🧀 Käse & Milch-Belag", name: "🧀✨ Camembert / Weichkäse (1 Stück ~30g)", p: 6.0, kcal: 90, f: 0, s: 0 },
+        { id: "thunfisch_halb", group: "🐟🍳 Fisch, Omelett-Basis & Kernöl", name: "🐟🥫 Thunfisch natur (1/2 Dose Abtropf ~75g)", p: 19.0, kcal: 85, f: 0, s: 0 },
+        { id: "omelett_basis", group: "🐟🍳 Fisch, Omelett-Basis & Kernöl", name: "🍳🫑 Omelett-Basis (Gemüse ~120g & 1 TL Bratfett ~5g)", p: 1.5, kcal: 80, f: 2.5, s: 0, veg: true },
+        { id: "kernoel_el", group: "🐟🍳 Fisch, Omelett-Basis & Kernöl", name: "🎃💧 Steirisches Kürbiskernöl (1 EL ~10g)", p: 0.0, kcal: 90, f: 0, s: 0 }
+      ],
+      meal: [
+        { id: "none", name: "— Hauptgericht / Suppe / Salat wählen —", p: 0, kcal: 0, f: 0, s: 0 },
+        // KOCHBUCH: PASTA, RISOTTO & NOCKERL
+        { id: "bolognese", group: "📖 Kochbuch: Pasta, Risotto & Nockerl", name: "📖🍝 Klassische Bolognese mit Pasta (40% Topf ~550g)", p: 55.0, kcal: 885, f: 5.5, s: 2.0, veg: true },
+        { id: "carbonara", group: "📖 Kochbuch: Pasta, Risotto & Nockerl", name: "📖🥓 Spaghetti Carbonara (150g Schinken, 40% Pfanne ~390g)", p: 45.8, kcal: 740, f: 3.5, s: 0 },
+        { id: "carbonara_speck", group: "📖 Kochbuch: Pasta, Risotto & Nockerl", name: "📖🥓 Spaghetti Carbonara (120g Speck/Pancetta, 40% Pfanne ~380g)", p: 41.0, kcal: 870, f: 3.5, s: 0 },
+        { id: "kasnocken_norm", group: "📖 Kochbuch: Pasta, Risotto & Nockerl", name: "📖🧀 Pfannen-Kasnocken (Bergkäse & Erzherzog Johann, 40% Pfanne ~420g)", p: 42.0, kcal: 940, f: 3.0, s: 0 },
+        { id: "schinkenfleckerl_kaese", group: "📖 Kochbuch: Pasta, Risotto & Nockerl", name: "📖🧀 Pfannen-Schinkenfleckerl (100g Schinken, Bergkäse & Sauerrahm-Ei, 40% Pfanne ~420g)", p: 40.0, kcal: 765, f: 3.0, s: 0 },
+        { id: "schinkenfleckerl_klassisch", group: "📖 Kochbuch: Pasta, Risotto & Nockerl", name: "📖🥓 Schinkenfleckerl klassisch (100g Schinken, Sauerrahm & Ei, ohne Käse, 40% Pfanne ~380g)", p: 30.0, kcal: 620, f: 3.0, s: 0 },
+        { id: "cannelloni", group: "📖 Kochbuch: Pasta, Risotto & Nockerl", name: "📖🧀 Spinat-Feta-Cannelloni überbacken (ca. 4 Rollen ~420g)", p: 38.0, kcal: 680, f: 6.0, s: 1.5, veg: true },
+        { id: "thunfisch_nudeln", group: "📖 Kochbuch: Pasta, Risotto & Nockerl", name: "📖🐟 Cremige Thunfisch-Karotten-Pasta mit Dill & Zitrone (40% Pfanne ~455g)", p: 33.9, kcal: 685, f: 5.5, s: 0, veg: true },
+        { id: "gorgonzola", group: "📖 Kochbuch: Pasta, Risotto & Nockerl", name: "📖🧀 Pasta mit Gorgonzola-Schnittlauch-Soße (Cremefine 15%, 40% Pfanne ~385g)", p: 27.2, kcal: 735, f: 3.2, s: 0 },
+        { id: "pesto_pasta", group: "📖 Kochbuch: Pasta, Risotto & Nockerl", name: "📖🌿 Pasta mit selbstgemachtem Pesto alla Genovese (40% ~320g)", p: 24.0, kcal: 720, f: 3.8, s: 0 },
+        { id: "kuerbisrisotto_plus", group: "📖 Kochbuch: Pasta, Risotto & Nockerl", name: "📖🎃 Hokkaido-Kürbisrisotto (mit Kernen & Öl, 40% Topf ~450g)", p: 23.8, kcal: 800, f: 5.0, s: 0, veg: true },
+        { id: "kuerbisrisotto", group: "📖 Kochbuch: Pasta, Risotto & Nockerl", name: "📖🎃 Hokkaido-Kürbisrisotto (klassisch, 40% Topf ~420g)", p: 20.8, kcal: 705, f: 4.2, s: 0, veg: true },
+        { id: "spaghetti_pomodoro", group: "📖 Kochbuch: Pasta, Risotto & Nockerl", name: "📖🍅 Authentische Spaghetti al Pomodoro (mit Parmesan, 40% ~380g)", p: 21.0, kcal: 580, f: 4.8, s: 1.0, veg: true },
+        { id: "tomatensauce_pasta", group: "📖 Kochbuch: Pasta, Risotto & Nockerl", name: "📖🍅 Pasta mit feiner Tomatensauce & Parmesan (40% ~380g)", p: 21.0, kcal: 590, f: 4.8, s: 1.5, veg: true },
+        // KOCHBUCH: FLEISCH, EINTÖPFE & KNÖDEL
+        { id: "rindergeschnetzeltes", group: "📖 Kochbuch: Fleisch, Eintöpfe & Knödel", name: "📖🥩 Rindergeschnetzeltes mit Butternockerln (~450g)", p: 48.0, kcal: 640, f: 3.5, s: 1.0 },
+        { id: "chili_voll", group: "📖 Kochbuch: Fleisch, Eintöpfe & Knödel", name: "📖🌶️ Familien-Chili con Carne (Erwachsenenportion ~450g)", p: 44.0, kcal: 550, f: 9.5, s: 1.5, veg: true },
+        { id: "chili_drittel", group: "📖 Kochbuch: Fleisch, Eintöpfe & Knödel", name: "📖🌶️ Familien-Chili con Carne (1/3 Topf ~380g)", p: 38.0, kcal: 470, f: 8.0, s: 1.2, veg: true },
+        { id: "paprikahendl_nockerl", group: "📖 Kochbuch: Fleisch, Eintöpfe & Knödel", name: "📖🍗 Paprikahendl mit Butternockerln (2 Unterkeulen o. Haut + 40% Sauce)", p: 42.5, kcal: 680, f: 6.0, s: 0, veg: true },
+        { id: "paprikahendl_reis", group: "📖 Kochbuch: Fleisch, Eintöpfe & Knödel", name: "📖🍗 Paprikahendl mit Reis (2 Unterkeulen o. Haut + 40% Sauce & ~150g Reis)", p: 34.0, kcal: 525, f: 5.2, s: 0, veg: true },
+        { id: "paprikahendl_pur", group: "📖 Kochbuch: Fleisch, Eintöpfe & Knödel", name: "📖🍗 Paprikahendl pur (2 Unterkeulen o. Haut + 40% Sauce, ohne Beilage)", p: 30.0, kcal: 340, f: 4.5, s: 0, veg: true },
+        { id: "kartoffelgulasch_w", group: "📖 Kochbuch: Fleisch, Eintöpfe & Knödel", name: "📖🥔 Kartoffelgulasch MIT Würstel (~450g)", p: 18.0, kcal: 460, f: 5.5, s: 1.0, veg: true },
+        { id: "kartoffelgulasch_o", group: "📖 Kochbuch: Fleisch, Eintöpfe & Knödel", name: "📖🥔 Kartoffelgulasch OHNE Würstel (pur, ~350g)", p: 6.0, kcal: 235, f: 5.0, s: 1.0, veg: true },
+        { id: "spinatknoedel", group: "📖 Kochbuch: Fleisch, Eintöpfe & Knödel", name: "📖🟢 Spinatknödel mit Bergkäse/Erzherzog Johann (1 Stück, o. Butter/Parmesan)", p: 8.7, kcal: 215, f: 1.3, s: 0.3, veg: true },
+        { id: "marillenknoedel", group: "📖 Kochbuch: Fleisch, Eintöpfe & Knödel", name: "📖🍑 Marillentopfenknödel mit Butterbröseln (1 Stück ~115g)", p: 7.0, kcal: 250, f: 1.5, s: 8.5 },
+        // SCHNELLE PFANNEN, FISCH & KLASSIKER
+        { id: "hendlpfanne_halb", group: "🍗 Schnelle Pfannen, Fisch & Klassiker", name: "🍗🥦 Hendl-Gemüse-Pfanne (Halbe Pfanne ~420g)", p: 50.0, kcal: 350, f: 7.5, s: 0, veg: true },
+        { id: "hendlpfanne_60", group: "🍗 Schnelle Pfannen, Fisch & Klassiker", name: "🍗🥦 Hendl-Gemüse-Pfanne (Große Portion 60% ~500g)", p: 59.0, kcal: 420, f: 9.0, s: 0, veg: true },
+        { id: "saibling", group: "🍗 Schnelle Pfannen, Fisch & Klassiker", name: "🐟🍚 Saiblingsfilet mit Reis und Erbsen (~450g)", p: 45.0, kcal: 560, f: 4.5, s: 0, veg: true },
+        { id: "huehnerschnitzel", group: "🍗 Schnelle Pfannen, Fisch & Klassiker", name: "🍗🍚 Hühnerschnitzel mit Reis (~420g)", p: 44.0, kcal: 600, f: 2.0, s: 0 },
+        { id: "pizza_salami", group: "🍗 Schnelle Pfannen, Fisch & Klassiker", name: "🍕 Pizza mit Salami & Mozzarella (1 ganze ~380g)", p: 40.0, kcal: 820, f: 4.5, s: 2.0 },
+        { id: "cheeseburger_kalb", group: "🍗 Schnelle Pfannen, Fisch & Klassiker", name: "🍔 Cheeseburger (Bio-Kalb ~120g, Ölz Sesam-Bun, 2x Cheddar, Sauce, Salat/Tomate)", p: 42.0, kcal: 690, f: 3.0, s: 6.6 },
+        { id: "omelett_komplett", group: "🍗 Schnelle Pfannen, Fisch & Klassiker", name: "🍳 Komplett-Omelett (3 Eier M, 50g Feta, Schinken, Gemüse ~350g)", p: 33.5, kcal: 460, f: 2.5, s: 0, veg: true },
+        { id: "linsencurry_norm", group: "🍗 Schnelle Pfannen, Fisch & Klassiker", name: "🍛 Rotes Linsen-Gemüse-Curry mit Reis (normale Portion ~500g)", p: 26.0, kcal: 780, f: 10.5, s: 1.0, veg: true },
+        { id: "linsencurry_klein", group: "🍗 Schnelle Pfannen, Fisch & Klassiker", name: "🍛 Rotes Linsen-Gemüse-Curry mit Reis (kleine Portion ~250g)", p: 12.0, kcal: 380, f: 5.2, s: 0.5, veg: true },
+        // SUPPEN & SALATE
+        { id: "fetasalat_gross", group: "🥗 Suppen & Salate", name: "🥗 Blattsalat mit Feta, Kürbiskernen & Tomaten (Hauptsalat ~380g)", p: 24.0, kcal: 485, f: 5.0, s: 1.0, veg: true },
+        { id: "fetasalat_klein", group: "🥗 Suppen & Salate", name: "🥗 Blattsalat mit Feta, Kürbiskernen & Tomaten (Beilage ~230g)", p: 14.0, kcal: 290, f: 3.2, s: 0.5, veg: true },
+        { id: "blattsalat_tomate_gurke", group: "🥗 Suppen & Salate", name: "🥗 Blattsalat mit Tomaten & Gurken (heller Balsamico & 1 EL Olivenöl, ~225g)", p: 2.0, kcal: 140, f: 3.0, s: 1.0, veg: true },
+        { id: "bohnensalat", group: "🥗 Suppen & Salate", name: "📖🫘 Klassischer Bohnensalat mit Kernöl (~200g)", p: 10.5, kcal: 250, f: 7.5, s: 0.5, veg: true },
+        { id: "huehnersuppe_3k", group: "🥗 Suppen & Salate", name: "🍲 Eingemachte Hühnersuppe mit 3 Semmelbröselknödeln (~450g)", p: 15.0, kcal: 440, f: 3.0, s: 0, veg: true },
+        { id: "huehnersuppe_2k", group: "🥗 Suppen & Salate", name: "🍲 Eingemachte Hühnersuppe mit 2 Semmelbröselknödeln (~400g)", p: 11.5, kcal: 350, f: 2.8, s: 0, veg: true },
+        { id: "semmelknoedel_1", group: "🥗 Suppen & Salate", name: "➕ Extra Semmelbröselknödel (1 Stück ~45g)", p: 3.5, kcal: 95, f: 0.8, s: 0 },
+        { id: "kuerbissuppe_halb", group: "🥗 Suppen & Salate", name: "🎃🍲 Samtige Hokkaido-Kürbiscremesuppe (1/2 Topf inkl. Topping ~480g)", p: 10.0, kcal: 455, f: 6.0, s: 0, veg: true },
+        { id: "kuerbissuppe_drittel", group: "🥗 Suppen & Salate", name: "🎃🍲 Samtige Hokkaido-Kürbiscremesuppe (1/3 Topf inkl. Topping ~320g)", p: 6.7, kcal: 305, f: 4.0, s: 0, veg: true },
+        { id: "erbsensuppe_w", group: "🥗 Suppen & Salate", name: "📖🟢 Samtige Erbsencremesuppe mit 1 Frankfurter (40% Topf + 60g Würstel)", p: 20.3, kcal: 477, f: 7.5, s: 0, veg: true },
+        { id: "erbsensuppe_pur", group: "🥗 Suppen & Salate", name: "📖🟢 Samtige Erbsencremesuppe pur (ohne Würstel, 40% Topf ~450ml)", p: 12.8, kcal: 315, f: 7.5, s: 0, veg: true },
+        { id: "zucchinisuppe", group: "🥗 Suppen & Salate", name: "📖🥒 Samtige Zucchinicremesuppe (1 Teller ~350ml)", p: 4.5, kcal: 170, f: 3.0, s: 0, veg: true },
+        { id: "gemuesesuppe", group: "🥗 Suppen & Salate", name: "📖🥕 Klassische Gemüsesuppe mit Kartoffeln (1 Teller ~350ml)", p: 3.0, kcal: 105, f: 4.0, s: 0, veg: true }
+      ],
+      sweet: [
+        { id: "none", name: "— Proteinriegel / Kaffee-Begleiter / Mehlspeise wählen —", p: 0, kcal: 0, f: 0, s: 0 },
+        // PROTEIN-RIEGEL & FITNESS-SNACKS:
+        { id: "barebells_salty_peanut", group: "💪 Proteinriegel & Fitness-Snacks", name: "🥜🍫 Barebells Salty Peanut (1 Riegel à 55g)", p: 20.0, kcal: 203, f: 3.5, s: 1.5 },
+        { id: "barebells_lemon_cheesecake", group: "💪 Proteinriegel & Fitness-Snacks", name: "🍋🍰 Barebells Lemon Cheesecake (1 Riegel à 55g)", p: 16.0, kcal: 202, f: 4.0, s: 1.5 },
+        { id: "esn_designer_bar", group: "💪 Proteinriegel & Fitness-Snacks", name: "🍫💪 ESN Designer Bar (1 Riegel à 45g)", p: 15.0, kcal: 190, f: 3.5, s: 1.5 },
+        { id: "esn_goat_bar", group: "💪 Proteinriegel & Fitness-Snacks", name: "🥜🌾 ESN GOAT Bar (1 Riegel à 55g)", p: 14.0, kcal: 210, f: 5.0, s: 10.0 },
+        { id: "nuesse_handvoll", group: "💪 Proteinriegel & Fitness-Snacks", name: "🥜🌰 Handvoll Nüsse / Studentenfutter (~25g)", p: 5.0, kcal: 150, f: 2.2, s: 1.5 },
+        // VOM BÄCKER & MEHLSPEISEN:
+        { id: "topfenstrudel", group: "🥐 Vom Bäcker & Mehlspeisen", name: "🥧🥛 Topfenstrudel (1 Stück ~150g)", p: 11.0, kcal: 330, f: 1.8, s: 16.0 },
+        { id: "topfengolatsche", group: "🥐 Vom Bäcker & Mehlspeisen", name: "🥐 Topfengolatsche vom Bäcker (1 Stück ~115g)", p: 8.5, kcal: 360, f: 1.5, s: 14.0 },
+        { id: "nussbeugerl", group: "🥐 Vom Bäcker & Mehlspeisen", name: "🥐🌰 Nussbeugerl / Nusskipferl (1 Stück ~100g)", p: 7.0, kcal: 390, f: 3.0, s: 18.0 },
+        { id: "schokocroissant", group: "🥐 Vom Bäcker & Mehlspeisen", name: "🥐🍫 Schokocroissant / Pain au Chocolat (1 Stück ~85g)", p: 6.0, kcal: 350, f: 2.0, s: 13.0 },
+        { id: "pariserkipferl", group: "🥐 Vom Bäcker & Mehlspeisen", name: "🥐✨ Pariserkipferl / Briochekipferl (1 Stück ~70g)", p: 5.5, kcal: 240, f: 1.2, s: 9.0 },
+        { id: "mohnzelten", group: "🥐 Vom Bäcker & Mehlspeisen", name: "🌺🖤 Mohnzelten (1 Stück ~90g)", p: 5.5, kcal: 310, f: 3.5, s: 16.0 },
+        { id: "zimtschnecke", group: "🥐 Vom Bäcker & Mehlspeisen", name: "🌀🤎 Zimtschnecke / Plundergebäck (1 Stück ~95g)", p: 5.5, kcal: 350, f: 1.8, s: 19.0 },
+        { id: "buttercroissant", group: "🥐 Vom Bäcker & Mehlspeisen", name: "🥐🧈 Buttercroissant (1 Stück ~65g)", p: 5.0, kcal: 270, f: 1.5, s: 5.0 },
+        { id: "krapfen", group: "🥐 Vom Bäcker & Mehlspeisen", name: "🍩🍑 Marillenkrapfen (1 Stück ~80g)", p: 4.5, kcal: 270, f: 1.2, s: 14.0 },
+        { id: "apfelstrudel", group: "🥐 Vom Bäcker & Mehlspeisen", name: "🥧🍎 Apfelstrudel (1 Stück ~150g)", p: 4.5, kcal: 310, f: 2.5, s: 17.0 },
+        { id: "kokoskuppel", group: "🥐 Vom Bäcker & Mehlspeisen", name: "🥥🍫 Kokoskuppel (1 Stück ~80g)", p: 3.5, kcal: 340, f: 2.5, s: 22.0 },
+        { id: "linzerauge", group: "🥐 Vom Bäcker & Mehlspeisen", name: "🍪🍑 Linzer Auge vom Bäcker (1 Stück ~60g)", p: 3.5, kcal: 260, f: 1.5, s: 15.0 },
+        // SCHOKOLADE, KEKS & KLASSISCHE RIEGEL:
+        { id: "snickers_norm", group: "🍫 Schokolade, Kekse & Lebkuchen", name: "🍫🥜 Snickers klassisch (1 Riegel à 50g)", p: 4.3, kcal: 245, f: 1.1, s: 25.0 },
+        { id: "snickers_pb", group: "🍫 Schokolade, Kekse & Lebkuchen", name: "🥜🍫 Snickers Creamy Peanut Butter (1 Packung à 36,5g)", p: 3.8, kcal: 190, f: 1.2, s: 15.0 },
+        { id: "wicklein_lebkuchen", group: "🍫 Schokolade, Kekse & Lebkuchen", name: "🍪🎄 Wicklein Elisen-/Oblaten-Lebkuchen (1 Stück ~45g)", p: 3.0, kcal: 175, f: 2.0, s: 15.5 },
+        { id: "wicklein_lebkuchen_mini", group: "🍫 Schokolade, Kekse & Lebkuchen", name: "🍪🎄 Wicklein Mini-Lebkuchen (1 Stück ~12,5g)", p: 1.2, kcal: 53, f: 0.7, s: 2.9 },
+        { id: "weihnachtskeks_klassisch", group: "🍫 Schokolade, Kekse & Lebkuchen", name: "🍪⭐ Weihnachtskeks klassisch (Vanillekipferl, Ausstechkeks, Mürbteig ~12g)", p: 0.8, kcal: 60, f: 0.4, s: 3.5 },
+        { id: "weihnachtskeks_gefuellt", group: "🍫 Schokolade, Kekse & Lebkuchen", name: "🍪🍫 Weihnachtskeks gefüllt / Schoko (Spitzbuben, Ischler, Rumkugel ~18g)", p: 1.1, kcal: 85, f: 0.6, s: 5.5 },
+        { id: "manner_2", group: "🍫 Schokolade, Kekse & Lebkuchen", name: "🍫🩷 Manner Schnitten (2 Stück ~15g)", p: 1.0, kcal: 75, f: 0.5, s: 6.5 },
+        { id: "schoko_ripperl", group: "🍫 Schokolade, Kekse & Lebkuchen", name: "🍫🖤 Dunkle Schokolade (1 Ripperl ~12g)", p: 0.8, kcal: 60, f: 1.2, s: 3.0 }
+      ],
+      fruit: [
+        { id: "none", name: "— Obst / Beeren / Bowl-Topping wählen —", p: 0, kcal: 0, f: 0, s: 0 },
+        // BEEREN & OBST (Ganzes Obst = 0g freier Zucker):
+        { id: "erdbeeren", group: "🍓 Beeren & Frisches Obst", name: "🍓 Erdbeeren frisch (1 Handvoll / Schale ~125g)", p: 1.0, kcal: 40, f: 2.5, s: 0 },
+        { id: "himbeeren", group: "🍓 Beeren & Frisches Obst", name: "🫐 Himbeeren frisch/TK (1 Handvoll ~100g)", p: 1.3, kcal: 40, f: 6.5, s: 0 },
+        { id: "heidelbeeren", group: "🍓 Beeren & Frisches Obst", name: "🫐 Heidelbeeren frisch/TK (1 Handvoll ~100g)", p: 0.7, kcal: 45, f: 2.4, s: 0 },
+        { id: "beeren_mix", group: "🍓 Beeren & Frisches Obst", name: "🍓🫐 Beeren-Mix pur (Erd-, Him-, Heidelbeeren ~150g)", p: 1.5, kcal: 60, f: 5.5, s: 0 },
+        { id: "banane", group: "🍓 Beeren & Frisches Obst", name: "🍌 Banane (1 mittlere ~120g)", p: 1.4, kcal: 105, f: 3.1, s: 0 },
+        { id: "apfel", group: "🍓 Beeren & Frisches Obst", name: "🍎 Apfel (1 mittlerer ~150g)", p: 0.5, kcal: 80, f: 3.6, s: 0 },
+        { id: "birne", group: "🍓 Beeren & Frisches Obst", name: "🍐 Birne (1 mittlere ~160g)", p: 0.8, kcal: 90, f: 5.0, s: 0 },
+        { id: "orange", group: "🍓 Beeren & Frisches Obst", name: "🍊 Orange (1 Stück ~150g)", p: 1.4, kcal: 70, f: 3.6, s: 0 },
+        { id: "mandarine", group: "🍓 Beeren & Frisches Obst", name: "🍊 Mandarine / Clementine (1 Stück ~60g)", p: 0.5, kcal: 30, f: 1.1, s: 0 },
+        { id: "kiwi", group: "🍓 Beeren & Frisches Obst", name: "🥝 Kiwi (1 Stück ~75g)", p: 0.8, kcal: 45, f: 2.3, s: 0 },
+        { id: "mango", group: "🍓 Beeren & Frisches Obst", name: "🥭 Mango frisch (1/2 Frucht / Portion ~125g)", p: 1.0, kcal: 80, f: 2.0, s: 0 },
+        { id: "ananas", group: "🍓 Beeren & Frisches Obst", name: "🍍 Ananas (Portion ~125g)", p: 0.6, kcal: 65, f: 1.8, s: 0 },
+        { id: "weintrauben", group: "🍓 Beeren & Frisches Obst", name: "🍇 Weintrauben (1 Handvoll ~100g)", p: 0.7, kcal: 70, f: 0.9, s: 0 },
+        { id: "granatapfelkerne", group: "🍓 Beeren & Frisches Obst", name: "🔴✨ Granatapfelkerne (Bowl-Topping / ~3 EL ~50g)", p: 0.8, kcal: 40, f: 2.0, s: 0 },
+        // TROCKENFRÜCHTE & SKYR-BOWL EXTRAS:
+        { id: "mango_getrocknet_f", group: "🌾 Trockenfrüchte & Skyr-Bowl-Extras", name: "🥭☀️ Mango getrocknet (25g / ca. 3 Streifen)", p: 0.8, kcal: 74.5, f: 1.5, s: 0 },
+        { id: "dattel_medjool", group: "🌾 Trockenfrüchte & Skyr-Bowl-Extras", name: "🌴 Medjool-Dattel (1 großes Stück ~20g)", p: 0.4, kcal: 55, f: 1.4, s: 0 },
+        { id: "haferflocken", group: "🌾 Trockenfrüchte & Skyr-Bowl-Extras", name: "🥣 Haferflocken (Portion ~30g / 3 EL)", p: 4.0, kcal: 110, f: 3.0, s: 0 },
+        { id: "leinsamen_el", group: "🌾 Trockenfrüchte & Skyr-Bowl-Extras", name: "🌾🌱 Leinsamen / Chiasamen (1 EL ~10g)", p: 2.0, kcal: 45, f: 3.2, s: 0 },
+        { id: "kakaonibs_walnuss", group: "🌾 Trockenfrüchte & Skyr-Bowl-Extras", name: "🌰 Walnusskerne / Kakaonibs Top-Up (1 EL ~12g)", p: 2.0, kcal: 75, f: 1.2, s: 0 }
+      ],
+      veg: [
+        { id: "none", name: "— Gemüse / Hülsenfrüchte wählen —", p: 0, kcal: 0, f: 0, s: 0 },
+        // HÜLSENFRÜCHTE & PROTEIN-BEILAGEN:
+        { id: "edamame", group: "🫘 Hülsenfrüchte & Protein-Beilagen", name: "🫛 Edamame geschält (Portion ~100g)", p: 11.0, kcal: 120, f: 5.2, s: 0, veg: true },
+        { id: "bohnen_kidney", group: "🫘 Hülsenfrüchte & Protein-Beilagen", name: "🫘 Kidneybohnen / Käferbohnen (Portion ~100g Abtropf)", p: 8.0, kcal: 110, f: 7.0, s: 0, veg: true },
+        { id: "kichererbsen", group: "🫘 Hülsenfrüchte & Protein-Beilagen", name: "🧆 Kichererbsen (Portion ~100g Abtropf)", p: 7.0, kcal: 130, f: 7.5, s: 0, veg: true },
+        { id: "erbsen", group: "🫘 Hülsenfrüchte & Protein-Beilagen", name: "🟢 Grüne Erbsen (Portion ~100g)", p: 5.5, kcal: 80, f: 5.5, s: 0, veg: true },
+        { id: "fisolen", group: "🫘 Hülsenfrüchte & Protein-Beilagen", name: "🫛 Grüne Bohnen / Fisolen (Portion ~150g)", p: 3.0, kcal: 45, f: 4.5, s: 0, veg: true },
+        { id: "mais", group: "🫘 Hülsenfrüchte & Protein-Beilagen", name: "🌽 Zuckermais (kleine Portion / 1/2 Dose ~70g)", p: 2.2, kcal: 60, f: 2.0, s: 0, veg: true },
+        // ALLTAGS- & JAUSE-GEMÜSE:
+        { id: "brokkoli", group: "🥦 Frisches Gemüse & Jause-Beilagen", name: "🥦 Brokkoli (Portion ~150g)", p: 4.5, kcal: 55, f: 4.2, s: 0, veg: true },
+        { id: "champignons", group: "🥦 Frisches Gemüse & Jause-Beilagen", name: "🍄 Champignons / Pilze (Portion ~150g)", p: 4.5, kcal: 35, f: 2.5, s: 0, veg: true },
+        { id: "blattspinat", group: "🥦 Frisches Gemüse & Jause-Beilagen", name: "🥬 Blattspinat (große Handvoll / Portion ~100g)", p: 2.8, kcal: 23, f: 2.2, s: 0, veg: true },
+        { id: "zucchini", group: "🥦 Frisches Gemüse & Jause-Beilagen", name: "🥒 Zucchini (1/2 Stück ~150g)", p: 2.2, kcal: 30, f: 1.6, s: 0, veg: true },
+        { id: "paprika", group: "🥦 Frisches Gemüse & Jause-Beilagen", name: "🫑 Paprika / Spitzpaprika (1 Stück ~140g)", p: 1.4, kcal: 40, f: 3.0, s: 0, veg: true },
+        { id: "avocado_halb", group: "🥦 Frisches Gemüse & Jause-Beilagen", name: "🥑 Avocado pur (1/2 Frucht ~70g)", p: 1.4, kcal: 115, f: 4.7, s: 0, veg: true },
+        { id: "tomaten", group: "🥦 Frisches Gemüse & Jause-Beilagen", name: "🍅 Tomaten / Cherrytomaten (Portion ~120g)", p: 1.0, kcal: 22, f: 1.5, s: 0, veg: true },
+        { id: "karotte", group: "🥦 Frisches Gemüse & Jause-Beilagen", name: "🥕 Karotte (1 mittlere ~80g)", p: 0.8, kcal: 30, f: 2.4, s: 0, veg: true },
+        { id: "gurke", group: "🥦 Frisches Gemüse & Jause-Beilagen", name: "🥒 Gurke (1/3 Salatgurke / Mini-Gurke ~120g)", p: 0.8, kcal: 18, f: 0.8, s: 0, veg: true },
+        { id: "essiggurkerl", group: "🥦 Frisches Gemüse & Jause-Beilagen", name: "🥒🌶️ Essiggurkerl / Pfefferoni / Radieschen / Jungzwiebel (~60g)", p: 0.5, kcal: 15, f: 0.8, s: 0.5, veg: true }
+      ]
+    };
+
+    const QUICK_BASIS_ITEMS = [
+      { type: "basis", field: "skyrG", delta: 300, name: "🥣 Skyr natur (+300g)", p: 33.0, kcal: 195, f: 0, s: 0, catLabel: "Basis" },
+      { type: "basis", field: "skyrG", delta: 250, name: "🥣 Skyr natur (+250g)", p: 27.5, kcal: 163, f: 0, s: 0, catLabel: "Basis" },
+      { type: "basis", field: "topfenG", delta: 85, name: "🥛 Magertopfen (+85g / 1/3)", p: 10.6, kcal: 60, f: 0, s: 0, catLabel: "Basis" },
+      { type: "basis", field: "cottageCups", delta: 1, name: "🥄 Cottage Cheese (+1 Becher 200g)", p: 25.0, kcal: 180, f: 0, s: 0, catLabel: "Basis" },
+      { type: "basis", field: "isoScoops", delta: 1, name: "🥤 ESN IsoClear Whey (+1 Scoop 30g)", p: 25.0, kcal: 105, f: 0, s: 0, catLabel: "Basis" },
+      { type: "basis", field: "eggCount", delta: 1, name: "🥚 Ei (+1 Stück, aktuelle Größe)", p: 6.5, kcal: 75, f: 0, s: 0, catLabel: "Basis" }
+    ];
+
+    const CAT_LABELS = {
+      bread: "Brot",
+      spread: "Aufstrich",
+      topping: "Belag",
+      meal: "Gericht",
+      sweet: "Snack/Riegel",
+      fruit: "Obst/Bowl",
+      veg: "Gemüse"
+    };
+
+    const EGG_VALUES = {
+      S: { label: "Ei Größe S", p: 5.5, kcal: 65 },
+      M: { label: "Ei Größe M", p: 6.5, kcal: 75 },
+      L: { label: "Ei Größe L", p: 7.5, kcal: 90 }
+    };
+
+    const KCAL_TARGETS = {
+      rest: 1900,
+      training: 2250
+    };
+
+    const LEGACY_ID_MAP = {
+      "cust_1793777215147": "pesto_pasta",
+      "cust_1794076780291": "kasnocken_norm",
+      "cust_1794290093026": "olivenciabatta",
+      "cust_1794557928179": "barebells_salty_peanut",
+      "cust_1794557955791": "esn_designer_bar",
+      "cust_1794557980248": "barebells_lemon_cheesecake",
+      "cust_1794558097441": "mango_getrocknet_f",
+      "sesamfloesserl": "mohnfloesserl",
+      "chiasamen_el": "leinsamen_el",
+      "thunfisch_nudeln_gross": "thunfisch_nudeln",
+      "kasnocken_gross": "kasnocken_norm",
+      "gorgonzola_gross": "gorgonzola"
+    };
+
+    const BAKED_CUSTOM_ITEMS = [];
+    const STORAGE_KEY_STATE = "proteinRechner_v7_state";
+    const STORAGE_KEY_CUSTOM = "proteinRechner_v7_custom";
+    const CATEGORIES = ["bread", "spread", "topping", "meal", "sweet", "fruit", "veg"];
+    const CARD_IDS = ["card1", "card2", "card3", "card4", "card5", "card6", "card7"];
+
+    let customItems = [...BAKED_CUSTOM_ITEMS];
+    let lastActiveDate = "";
+    let healthTipOpen = false;
+    let slotState = {
+      bread: [{ itemId: "none", qty: 1 }],
+      spread: [{ itemId: "none", qty: 1 }],
+      topping: [{ itemId: "none", qty: 1 }],
+      meal: [{ itemId: "none", qty: 1 }],
+      sweet: [{ itemId: "none", qty: 1 }],
+      fruit: [{ itemId: "none", qty: 1 }],
+      veg: [{ itemId: "none", qty: 1 }]
+    };
+
+    // DATE HELPERS
+    function getTodayISO() {
+      const now = new Date();
+      const y = now.getFullYear();
+      const m = String(now.getMonth() + 1).padStart(2, "0");
+      const d = String(now.getDate()).padStart(2, "0");
+      return `${y}-${m}-${d}`;
+    }
+
+    function formatShortDate(isoStr) {
+      const days = ["So", "Mo", "Di", "Mi", "Do", "Fr", "Sa"];
+      const parts = (isoStr || getTodayISO()).split("-").map(Number);
+      const dt = new Date(parts[0], parts[1] - 1, parts[2]);
+      const wd = days[dt.getDay()];
+      const d = String(dt.getDate()).padStart(2, "0");
+      const m = String(dt.getMonth() + 1).padStart(2, "0");
+      return `${wd}, ${d}.${m}.`;
+    }
+
+    function formatFullDate(isoStr) {
+      const parts = (isoStr || getTodayISO()).split("-").map(Number);
+      const d = String(parts[2]).padStart(2, "0");
+      const m = String(parts[1]).padStart(2, "0");
+      return `${d}.${m}.${parts[0]}`;
+    }
+
+    function updateHeaderDate() {
+      const el = document.getElementById("headerDate");
+      if (el) el.textContent = formatShortDate(getTodayISO());
+    }
+
+    function hasLoggedEntries() {
+      if (document.getElementById("creatineCheck").checked) return true;
+      if (document.getElementById("magnesiumCheck").checked) return true;
+      if ((parseFloat(document.getElementById("skyrG").value) || 0) > 0) return true;
+      if ((parseFloat(document.getElementById("topfenG").value) || 0) > 0) return true;
+      if ((parseFloat(document.getElementById("cottageCups").value) || 0) > 0) return true;
+      if ((parseFloat(document.getElementById("isoScoops").value) || 0) > 0) return true;
+      if ((parseFloat(document.getElementById("eggCount").value) || 0) > 0) return true;
+      if ((parseFloat(document.getElementById("freeProt").value) || 0) !== 0) return true;
+      if ((parseFloat(document.getElementById("freeKcal").value) || 0) !== 0) return true;
+      for (const cat of CATEGORIES) {
+        if ((slotState[cat] || []).some(sl => sl.itemId !== "none" && sl.qty > 0)) return true;
+      }
+      return false;
+    }
+
+    function checkDayChange() {
+      updateHeaderDate();
+      const today = getTodayISO();
+      const banner = document.getElementById("dayChangeBanner");
+      const textEl = document.getElementById("dayChangeText");
+      if (!banner) return;
+
+      if (lastActiveDate && lastActiveDate !== today) {
+        if (hasLoggedEntries()) {
+          textEl.textContent = `📅 Neuer Tag (${formatShortDate(today)})! Deine Einträge stammen noch vom ${formatShortDate(lastActiveDate)} (${formatFullDate(lastActiveDate)}).`;
+          banner.style.display = "block";
+        } else {
+          lastActiveDate = today;
+          banner.style.display = "none";
+          saveState();
+        }
+      } else {
+        if (!lastActiveDate) lastActiveDate = today;
+        banner.style.display = "none";
+      }
+    }
+
+    function acceptDayReset() {
+      resetDay();
+      document.getElementById("dayChangeBanner").style.display = "none";
+    }
+
+    function dismissDayBanner() {
+      lastActiveDate = getTodayISO();
+      document.getElementById("dayChangeBanner").style.display = "none";
+      saveState();
+      showToast("Werte für heute übernommen");
+    }
+
+    // Safe Storage Wrapper
+    function safeGetStorage(key) {
+      try {
+        return window.localStorage.getItem(key);
+      } catch (e) {
+        return null;
+      }
+    }
+
+    function safeSetStorage(key, val) {
+      try {
+        window.localStorage.setItem(key, val);
+        return true;
+      } catch (e) {
+        return false;
+      }
+    }
+
+    function toggleFullScreen() {
+      try {
+        if (!document.fullscreenElement) {
+          if (document.documentElement.requestFullscreen) {
+            document.documentElement.requestFullscreen().catch(() => {
+              showToast("Vollbild im Einbettungs-Modus gesperrt");
+            });
+          }
+        } else {
+          if (document.exitFullscreen) document.exitFullscreen().catch(() => {});
+        }
+      } catch (e) {
+        showToast("Vollbild wird hier nicht unterstützt");
+      }
+    }
+
+    function toggleHealthTip() {
+      healthTipOpen = !healthTipOpen;
+      const tip = document.getElementById("healthTip");
+      const icon = document.getElementById("healthToggleIcon");
+      if (healthTipOpen) {
+        tip.classList.add("open");
+        icon.textContent = "💡 Tipp ▴";
+      } else {
+        tip.classList.remove("open");
+        icon.textContent = "💡 Tipp ▾";
+      }
+    }
+
+    function toggleCard(cardId) {
+      const el = document.getElementById(cardId);
+      if (el) el.classList.toggle("collapsed");
+    }
+
+    function setAllCards(collapsed) {
+      CARD_IDS.forEach(id => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        if (collapsed) el.classList.add("collapsed");
+        else el.classList.remove("collapsed");
+      });
+    }
+
+    function initPWA() {
+      try {
+        const canvas = document.createElement("canvas");
+        canvas.width = 512;
+        canvas.height = 512;
+        const ctx = canvas.getContext("2d");
+        ctx.fillStyle = "#0f172a";
+        ctx.fillRect(0, 0, 512, 512);
+        ctx.fillStyle = "#1e293b";
+        ctx.strokeStyle = "#38bdf8";
+        ctx.lineWidth = 14;
+        ctx.beginPath();
+        if (ctx.roundRect) ctx.roundRect(28, 28, 456, 456, 90);
+        else ctx.rect(28, 28, 456, 456);
+        ctx.fill();
+        ctx.stroke();
+        ctx.fillStyle = "#10b981";
+        ctx.beginPath();
+        ctx.moveTo(288, 76);
+        ctx.lineTo(136, 280);
+        ctx.lineTo(248, 280);
+        ctx.lineTo(224, 436);
+        ctx.lineTo(376, 232);
+        ctx.lineTo(264, 232);
+        ctx.closePath();
+        ctx.fill();
+        const pngUrl = canvas.toDataURL("image/png");
+        const appleIcon = document.getElementById("appleTouchIcon");
+        if (appleIcon) appleIcon.href = pngUrl;
+      } catch (e) {}
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.style.display = "block";
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => { t.style.display = "none"; }, 2300);
+    }
+
+    function getMergedCategory(cat) {
+      const base = DEFAULT_DB[cat] || [];
+      const extra = customItems.filter(x => x.cat === cat).map(x => ({
+        f: 0,
+        s: 0,
+        ...x,
+        group: x.group || "⭐ Eigene Bausteine"
+      }));
+      return [...base, ...extra];
+    }
+
+    // QUICK SEARCH
+    function normalizeText(str) {
+      return (str || "")
+        .toLowerCase()
+        .replace(/ä/g, "ae")
+        .replace(/ö/g, "oe")
+        .replace(/ü/g, "ue")
+        .replace(/ß/g, "ss");
+    }
+
+    function clearQuickSearch() {
+      const inp = document.getElementById("quickSearchInput");
+      const res = document.getElementById("searchResults");
+      const clr = document.getElementById("searchClearBtn");
+      inp.value = "";
+      res.innerHTML = "";
+      res.style.display = "none";
+      clr.style.display = "none";
+    }
+
+    function handleQuickSearch() {
+      const raw = document.getElementById("quickSearchInput").value.trim();
+      const resEl = document.getElementById("searchResults");
+      const clrBtn = document.getElementById("searchClearBtn");
+      clrBtn.style.display = raw.length > 0 ? "block" : "none";
+
+      if (raw.length < 2) {
+        resEl.innerHTML = "";
+        resEl.style.display = "none";
+        return;
+      }
+
+      const tokens = normalizeText(raw).split(/\s+/).filter(Boolean);
+      const matches = [];
+
+      // Search Basis quick items
+      QUICK_BASIS_ITEMS.forEach((b, idx) => {
+        const hay = normalizeText(b.name + " " + b.catLabel);
+        if (tokens.every(tk => hay.includes(tk))) {
+          matches.push({ kind: "basis", idx, item: b });
+        }
+      });
+
+      // Search all slot categories + custom items
+      CATEGORIES.forEach(cat => {
+        const list = getMergedCategory(cat);
+        list.forEach(item => {
+          if (item.id === "none") return;
+          const hay = normalizeText(item.name + " " + (item.group || "") + " " + (CAT_LABELS[cat] || ""));
+          if (tokens.every(tk => hay.includes(tk))) {
+            matches.push({ kind: "slot", cat, item });
+          }
+        });
+      });
+
+      resEl.innerHTML = "";
+      resEl.style.display = "flex";
+
+      if (matches.length === 0) {
+        const empty = document.createElement("div");
+        empty.style.cssText = "font-size:0.78rem; color:var(--muted); padding:6px 4px;";
+        empty.textContent = "Kein Treffer gefunden – nutze Sektion 6 (Frei) oder 7 (Eigener Baustein).";
+        resEl.appendChild(empty);
+        return;
+      }
+
+      matches.slice(0, 10).forEach(m => {
+        const row = document.createElement("div");
+        row.className = "search-res-item";
+
+        const info = document.createElement("div");
+        info.className = "search-res-info";
+        const nm = document.createElement("div");
+        nm.className = "search-res-name";
+        nm.textContent = m.item.name;
+
+        const extraF = m.item.f ? ` · 🌾${m.item.f}g` : "";
+        const extraS = m.item.s ? ` · 🍬${m.item.s}g` : "";
+        const catTag = m.kind === "basis" ? "Basis" : (CAT_LABELS[m.cat] || "");
+        const meta = document.createElement("div");
+        meta.className = "search-res-meta";
+        meta.textContent = `${catTag} · ${m.item.p}g P · ${m.item.kcal} kcal${extraF}${extraS}`;
+
+        info.appendChild(nm);
+        info.appendChild(meta);
+
+        const actions = document.createElement("div");
+        actions.className = "search-res-actions";
+
+        if (m.kind === "slot" && m.cat === "meal") {
+          const halfBtn = document.createElement("button");
+          halfBtn.type = "button";
+          halfBtn.className = "search-add-half";
+          halfBtn.textContent = "+0.5";
+          halfBtn.onclick = () => quickAddSlot(m.cat, m.item.id, 0.5, m.item.name, m.item.p);
+          actions.appendChild(halfBtn);
+        }
+
+        const addBtn = document.createElement("button");
+        addBtn.type = "button";
+        addBtn.className = "search-add-btn";
+        addBtn.textContent = m.kind === "basis" ? "+" : "+1";
+        addBtn.onclick = () => {
+          if (m.kind === "basis") {
+            quickAddBasis(m.idx);
+          } else {
+            quickAddSlot(m.cat, m.item.id, 1, m.item.name, m.item.p);
+          }
+        };
+        actions.appendChild(addBtn);
+
+        row.appendChild(info);
+        row.appendChild(actions);
+        resEl.appendChild(row);
+      });
+    }
+
+    function quickAddBasis(idx) {
+      const b = QUICK_BASIS_ITEMS[idx];
+      if (!b) return;
+      const el = document.getElementById(b.field);
+      const cur = parseFloat(el.value) || 0;
+      el.value = Math.round((cur + b.delta) * 100) / 100;
+      updateAll();
+      clearQuickSearch();
+      showToast(`✅ ${b.name}`);
+    }
+
+    function quickAddSlot(cat, itemId, qtyToAdd, itemName, protVal) {
+      if (!slotState[cat]) slotState[cat] = [];
+      const existing = slotState[cat].find(sl => sl.itemId === itemId);
+      if (existing) {
+        existing.qty = Math.round((existing.qty + qtyToAdd) * 100) / 100;
+      } else {
+        const emptySlot = slotState[cat].find(sl => sl.itemId === "none");
+        if (emptySlot) {
+          emptySlot.itemId = itemId;
+          emptySlot.qty = qtyToAdd;
+        } else {
+          slotState[cat].push({ itemId: itemId, qty: qtyToAdd });
+        }
+      }
+      renderSlots();
+      updateAll();
+      clearQuickSearch();
+      const shortName = itemName.split("(")[0].trim();
+      const addedP = (protVal * qtyToAdd).toFixed(1);
+      showToast(`✅ ${qtyToAdd}× ${shortName} (+${addedP}g P)`);
+    }
+
+    function renderSlots() {
+      CATEGORIES.forEach(cat => {
+        const container = document.getElementById(cat + "SlotsContainer");
+        if (!container) return;
+        container.innerHTML = "";
+        const optionsList = getMergedCategory(cat);
+        const stepSize = cat === "meal" ? 0.25 : 0.5;
+
+        if (!slotState[cat] || slotState[cat].length === 0) {
+          slotState[cat] = [{ itemId: "none", qty: 1 }];
+        }
+
+        slotState[cat].forEach((slot, idx) => {
+          const row = document.createElement("div");
+          row.className = "slot-row";
+
+          const sel = document.createElement("select");
+          const groupsMap = new Map();
+
+          optionsList.forEach(opt => {
+            const labelText = opt.id === "none"
+              ? opt.name
+              : `${opt.name} (${opt.p}g P | ${opt.kcal} kcal)`;
+
+            if (opt.id === "none" || !opt.group) {
+              const o = document.createElement("option");
+              o.value = opt.id;
+              o.textContent = labelText;
+              if (opt.id === slot.itemId) o.selected = true;
+              sel.appendChild(o);
+            } else {
+              if (!groupsMap.has(opt.group)) {
+                const grp = document.createElement("optgroup");
+                grp.label = opt.group;
+                groupsMap.set(opt.group, grp);
+                sel.appendChild(grp);
+              }
+              const o = document.createElement("option");
+              o.value = opt.id;
+              o.textContent = labelText;
+              if (opt.id === slot.itemId) o.selected = true;
+              groupsMap.get(opt.group).appendChild(o);
+            }
+          });
+
+          sel.onchange = (e) => {
+            slotState[cat][idx].itemId = e.target.value;
+            updateAll();
+          };
+
+          const minusBtn = document.createElement("button");
+          minusBtn.className = "step-btn";
+          minusBtn.textContent = "-";
+          minusBtn.onclick = () => {
+            const next = Math.max(0, Math.round((slotState[cat][idx].qty - stepSize) * 100) / 100);
+            slotState[cat][idx].qty = next;
+            qtyInput.value = next;
+            updateAll();
+          };
+
+          const qtyInput = document.createElement("input");
+          qtyInput.type = "number";
+          qtyInput.className = "slot-qty";
+          qtyInput.min = "0";
+          qtyInput.step = String(stepSize);
+          qtyInput.value = slot.qty;
+          qtyInput.oninput = (e) => {
+            slotState[cat][idx].qty = parseFloat(e.target.value) || 0;
+            updateAll();
+          };
+
+          const plusBtn = document.createElement("button");
+          plusBtn.className = "step-btn";
+          plusBtn.textContent = "+";
+          plusBtn.onclick = () => {
+            const next = Math.round((slotState[cat][idx].qty + stepSize) * 100) / 100;
+            slotState[cat][idx].qty = next;
+            qtyInput.value = next;
+            updateAll();
+          };
+
+          row.appendChild(sel);
+          row.appendChild(minusBtn);
+          row.appendChild(qtyInput);
+          row.appendChild(plusBtn);
+
+          if (slotState[cat].length > 1) {
+            const delBtn = document.createElement("button");
+            delBtn.className = "remove-btn";
+            delBtn.textContent = "×";
+            delBtn.onclick = () => {
+              slotState[cat].splice(idx, 1);
+              renderSlots();
+              updateAll();
+            };
+            row.appendChild(delBtn);
+          }
+
+          container.appendChild(row);
+        });
+      });
+    }
+
+    function addSlot(cat) {
+      slotState[cat].push({ itemId: "none", qty: 1 });
+      renderSlots();
+      updateAll();
+    }
+
+    function setVal(id, val) {
+      document.getElementById(id).value = val;
+      updateAll();
+    }
+
+    function stepVal(id, delta) {
+      const el = document.getElementById(id);
+      const cur = parseFloat(el.value) || 0;
+      const next = Math.max(0, Math.round((cur + delta) * 100) / 100);
+      el.value = next;
+      updateAll();
+    }
+
+    function calcCategoryTotals(cat) {
+      const list = getMergedCategory(cat);
+      let p = 0, kcal = 0, f = 0, s = 0, vegCount = 0, activeCount = 0;
+      (slotState[cat] || []).forEach(slot => {
+        const found = list.find(x => x.id === slot.itemId);
+        if (found && found.id !== "none" && slot.qty > 0) {
+          p += (found.p || 0) * slot.qty;
+          kcal += (found.kcal || 0) * slot.qty;
+          f += (found.f || 0) * slot.qty;
+          s += (found.s || 0) * slot.qty;
+          activeCount += 1;
+          if (found.veg || cat === "veg") {
+            vegCount += slot.qty;
+          }
+        }
+      });
+      return { p, kcal, f, s, vegCount, activeCount };
+    }
+
+    function setCardBadge(elId, p, kcal) {
+      const el = document.getElementById(elId);
+      if (!el) return;
+      el.textContent = `${p.toFixed(1)} g P | ${Math.round(kcal)} kcal`;
+      if (p > 0 || kcal > 0) el.classList.add("has-val");
+      else el.classList.remove("has-val");
+    }
+
+    function updateHealthFeedback(totalK, totalF, totalS, vegCount) {
+      const fiberEl = document.getElementById("totalFiber");
+      const sugarEl = document.getElementById("totalSugar");
+      const tipEl = document.getElementById("healthTip");
+      const barBtn = document.getElementById("healthBarBtn");
+
+      const fRounded = Math.round(totalF);
+      const sRounded = Math.round(totalS);
+
+      fiberEl.textContent = `${fRounded} / 30 g`;
+      if (totalK === 0) fiberEl.style.color = "var(--muted)";
+      else if (fRounded >= 25) fiberEl.style.color = "var(--green)";
+      else if (fRounded >= 15) fiberEl.style.color = "var(--accent)";
+      else fiberEl.style.color = "var(--amber)";
+
+      sugarEl.textContent = `${sRounded} g`;
+      if (sRounded <= 25) sugarEl.style.color = "var(--green)";
+      else if (sRounded < 50) sugarEl.style.color = "var(--amber)";
+      else sugarEl.style.color = "var(--danger)";
+
+      tipEl.className = "health-tip" + (healthTipOpen ? " open" : "");
+      barBtn.className = "health-bar-btn";
+
+      if (totalK < 150) {
+        tipEl.textContent = "💡 Starte deinen Tag – Ballaststoffe & freier Zucker laufen automatisch im Hintergrund mit.";
+      } else if (sRounded >= 50) {
+        tipEl.classList.add("tip-danger");
+        barBtn.classList.add("tip-border-danger");
+        tipEl.textContent = `⚠️ Freier Zucker über 50 g (${sRounded} g) → Rest des Tages herzhaft, Skyr pur oder IsoClear wählen.`;
+      } else if (sRounded > 30 && fRounded < 18) {
+        tipEl.classList.add("tip-warn");
+        barBtn.classList.add("tip-border-warn");
+        tipEl.textContent = `🍬 Freier Zucker bei ${sRounded} g & erst ${fRounded} g Ballaststoffe → mit Rohkost, Beeren/Chia oder Vollkorn ausgleichen.`;
+      } else if (totalK >= 900 && vegCount === 0) {
+        tipEl.classList.add("tip-warn");
+        barBtn.classList.add("tip-border-warn");
+        tipEl.textContent = "🥦 Gemüse-Anker fehlt heute noch → z. B. Karotte, Paprika, Salat oder Hülsenfrüchte einbauen.";
+      } else if (totalK >= 1200 && fRounded < 18) {
+        tipEl.classList.add("tip-warn");
+        barBtn.classList.add("tip-border-warn");
+        tipEl.textContent = `🌾 Ballaststoffe noch niedrig (${fRounded}/30 g) → Chia/Leinsamen, Beeren, Vollkornbrot oder Gemüse ergänzen.`;
+      } else if (sRounded > 30) {
+        tipEl.classList.add("tip-warn");
+        barBtn.classList.add("tip-border-warn");
+        tipEl.textContent = `🍬 Freier Zucker bei ${sRounded} g (Limit 50 g) – abends besser auf zuckerfreie Protein-Anker setzen.`;
+      } else if (fRounded >= 25 && sRounded <= 25) {
+        tipEl.classList.add("tip-good");
+        barBtn.classList.add("tip-border-good");
+        tipEl.textContent = "✅ Starke Nährstoff-Balance: Viele Ballaststoffe, wenig freier Zucker – Top-Tagesbasis!";
+      } else if (vegCount > 0 && sRounded <= 25) {
+        tipEl.classList.add("tip-good");
+        barBtn.classList.add("tip-border-good");
+        tipEl.textContent = `✅ Gute Richtung: Gemüse dabei & freier Zucker im grünen Bereich (${sRounded} g).`;
+      } else {
+        tipEl.textContent = `💡 Solide Basis (${fRounded} g Ballaststoffe, ${sRounded} g freier Zucker) – einfach entspannt weitertracken.`;
+      }
+    }
+
+    function updateAll() {
+      // Creatine Toggle
+      const creatCheck = document.getElementById("creatineCheck").checked;
+      const creatLabel = document.getElementById("creatineLabel");
+      if (creatCheck) creatLabel.classList.add("checked-green");
+      else creatLabel.classList.remove("checked-green");
+
+      // Magnesium Toggle
+      const magCheck = document.getElementById("magnesiumCheck").checked;
+      const magLabel = document.getElementById("magnesiumLabel");
+      if (magCheck) magLabel.classList.add("checked-purple");
+      else magLabel.classList.remove("checked-purple");
+
+      // Training Day Toggle
+      const trainingCheck = document.getElementById("trainingCheck").checked;
+      const trainingLabel = document.getElementById("trainingLabel");
+      const trainingText = document.getElementById("trainingText");
+      const kcalTarget = trainingCheck ? KCAL_TARGETS.training : KCAL_TARGETS.rest;
+
+      if (trainingCheck) {
+        trainingLabel.classList.add("checked-blue");
+        trainingText.textContent = "🏋️ 2.250";
+        document.getElementById("kcalTargetLabel").textContent = "Kcal (Ziel 2.250)";
+      } else {
+        trainingLabel.classList.remove("checked-blue");
+        trainingText.textContent = "🚶 1.900";
+        document.getElementById("kcalTargetLabel").textContent = "Kcal (Ziel 1.900)";
+      }
+
+      // Section 1
+      const skyrG = parseFloat(document.getElementById("skyrG").value) || 0;
+      const topfenG = parseFloat(document.getElementById("topfenG").value) || 0;
+      const cottageCups = parseFloat(document.getElementById("cottageCups").value) || 0;
+      const isoScoops = parseFloat(document.getElementById("isoScoops").value) || 0;
+      const eggSize = document.getElementById("eggSize").value || "M";
+      const eggCount = parseFloat(document.getElementById("eggCount").value) || 0;
+      const eggData = EGG_VALUES[eggSize] || EGG_VALUES.M;
+
+      const p1 = (skyrG * 0.11) + (topfenG * 0.125) + (cottageCups * 25.0) + (isoScoops * 25.0) + (eggCount * eggData.p);
+      const k1 = (skyrG * 0.65) + (topfenG * 0.70) + (cottageCups * 180) + (isoScoops * 105) + (eggCount * eggData.kcal);
+      setCardBadge("sub1", p1, k1);
+
+      // Section 2
+      const bTot = calcCategoryTotals("bread");
+      const sTot = calcCategoryTotals("spread");
+      const tTot = calcCategoryTotals("topping");
+      const p2 = bTot.p + sTot.p + tTot.p;
+      const k2 = bTot.kcal + sTot.kcal + tTot.kcal;
+      const f2 = bTot.f + sTot.f + tTot.f;
+      const su2 = bTot.s + sTot.s + tTot.s;
+      setCardBadge("sub2", p2, k2);
+
+      // Section 3
+      const mTot = calcCategoryTotals("meal");
+      setCardBadge("sub3", mTot.p, mTot.kcal);
+
+      // Section 4 (Sweet / Coffee)
+      const swTot = calcCategoryTotals("sweet");
+      setCardBadge("subSweet", swTot.p, swTot.kcal);
+
+      // Section 5 (Fruit & Veg)
+      const frTot = calcCategoryTotals("fruit");
+      const vgTot = calcCategoryTotals("veg");
+      const pProduce = frTot.p + vgTot.p;
+      const kProduce = frTot.kcal + vgTot.kcal;
+      setCardBadge("subProduce", pProduce, kProduce);
+
+      // Section 6 (Free)
+      const freeP = parseFloat(document.getElementById("freeProt").value) || 0;
+      const freeK = parseFloat(document.getElementById("freeKcal").value) || 0;
+      const freeF = parseFloat(document.getElementById("freeFiber").value) || 0;
+      const freeS = parseFloat(document.getElementById("freeSugar").value) || 0;
+      setCardBadge("sub4", freeP, freeK);
+
+      // Active count summary
+      let basisCount = 0;
+      if (skyrG > 0) basisCount++;
+      if (topfenG > 0) basisCount++;
+      if (cottageCups > 0) basisCount++;
+      if (isoScoops > 0) basisCount++;
+      if (eggCount > 0) basisCount++;
+      const totalActive = basisCount + bTot.activeCount + sTot.activeCount + tTot.activeCount + mTot.activeCount + swTot.activeCount + frTot.activeCount + vgTot.activeCount + ((freeP || freeK) ? 1 : 0);
+      const infoEl = document.getElementById("activeItemsInfo");
+      if (infoEl) {
+        infoEl.textContent = totalActive > 0
+          ? `✅ ${totalActive} Baustein${totalActive === 1 ? "" : "e"} heute erfasst`
+          : "Tippe zum Suchen oder klappe Bereiche auf";
+      }
+
+      // Totals
+      const totalP = p1 + p2 + mTot.p + swTot.p + pProduce + freeP;
+      const totalK = Math.round(k1 + k2 + mTot.kcal + swTot.kcal + kProduce + freeK);
+      const totalF = f2 + mTot.f + swTot.f + frTot.f + vgTot.f + freeF;
+      const totalS = su2 + mTot.s + swTot.s + frTot.s + vgTot.s + freeS;
+      const totalVegCount = tTot.vegCount + mTot.vegCount + vgTot.vegCount;
+
+      document.getElementById("totalProt").textContent = `${totalP.toFixed(1)} g`;
+      const totalKcalEl = document.getElementById("totalKcal");
+      const kcalDiffEl = document.getElementById("kcalDiff");
+      totalKcalEl.textContent = `${totalK}`;
+
+      const kRemaining = kcalTarget - totalK;
+      if (kRemaining > 100) {
+        totalKcalEl.style.color = "var(--text)";
+        kcalDiffEl.textContent = `${kRemaining} Puffer`;
+      } else if (kRemaining >= -100) {
+        totalKcalEl.style.color = "var(--green)";
+        kcalDiffEl.textContent = `Ziel erreicht!`;
+      } else {
+        totalKcalEl.style.color = "var(--amber)";
+        kcalDiffEl.textContent = `+${Math.abs(kRemaining)} über Ziel`;
+      }
+
+      const missingTo120 = Math.max(0, 120 - totalP);
+      const joker = missingTo120 / 25.0;
+      document.getElementById("jokerScoops").textContent = joker > 0 ? joker.toFixed(1) : "0.0";
+
+      const bar = document.getElementById("protBar");
+      const pct = Math.min(100, Math.round((totalP / 130) * 100));
+      bar.style.width = `${pct}%`;
+      document.getElementById("pctMsg").textContent = `${Math.round((totalP / 110) * 100)}%`;
+
+      const diffEl = document.getElementById("protDiff");
+      const totalProtEl = document.getElementById("totalProt");
+
+      if (totalP < 110) {
+        bar.style.backgroundColor = "var(--amber)";
+        totalProtEl.style.color = "var(--amber)";
+        diffEl.textContent = `Noch ${(110 - totalP).toFixed(1)} g`;
+      } else if (totalP <= 130) {
+        bar.style.backgroundColor = "var(--green)";
+        totalProtEl.style.color = "var(--green)";
+        diffEl.textContent = `Zielkorridor!`;
+      } else {
+        bar.style.backgroundColor = "var(--blue)";
+        totalProtEl.style.color = "var(--blue)";
+        diffEl.textContent = `+${(totalP - 130).toFixed(1)} g Bonus`;
+      }
+
+      updateHealthFeedback(totalK, totalF, totalS, totalVegCount);
+
+      if (!lastActiveDate) lastActiveDate = getTodayISO();
+      saveState();
+    }
+
+    function addCustomItem() {
+      const name = document.getElementById("customName").value.trim();
+      const cat = document.getElementById("customCat").value;
+      const p = parseFloat(document.getElementById("customProt").value) || 0;
+      const kcal = parseFloat(document.getElementById("customKcal").value) || 0;
+      const f = parseFloat(document.getElementById("customFiber").value) || 0;
+      const s = parseFloat(document.getElementById("customSugar").value) || 0;
+
+      if (!name) {
+        showToast("Bitte Namen eingeben");
+        return;
+      }
+      const hasEmoji = /^[\p{Extended_Pictographic}]/u.test(name);
+      const displayName = hasEmoji ? name : "⭐ " + name;
+
+      const newItem = {
+        id: "cust_" + Date.now(),
+        name: displayName,
+        cat: cat,
+        group: "⭐ Eigene Bausteine",
+        p: p,
+        kcal: kcal,
+        f: f,
+        s: s,
+        veg: cat === "veg"
+      };
+      customItems.push(newItem);
+      safeSetStorage(STORAGE_KEY_CUSTOM, JSON.stringify(customItems));
+
+      document.getElementById("customName").value = "";
+      document.getElementById("customProt").value = "";
+      document.getElementById("customKcal").value = "";
+      document.getElementById("customFiber").value = "";
+      document.getElementById("customSugar").value = "";
+
+      renderCustomList();
+      renderSlots();
+      showToast("Baustein gespeichert!");
+    }
+
+    function deleteCustomItem(id) {
+      customItems = customItems.filter(x => x.id !== id);
+      safeSetStorage(STORAGE_KEY_CUSTOM, JSON.stringify(customItems));
+      renderCustomList();
+      renderSlots();
+      updateAll();
+    }
+
+    function renderCustomList() {
+      const container = document.getElementById("customListRender");
+      const subEl = document.getElementById("subCustom");
+      if (subEl) subEl.textContent = `${customItems.length} gespeichert`;
+      container.innerHTML = "";
+      if (customItems.length === 0) return;
+
+      customItems.forEach(item => {
+        const div = document.createElement("div");
+        div.className = "custom-tag";
+        const extraInfo = (item.f || item.s) ? ` | 🌾${item.f || 0}g 🍬${item.s || 0}g` : "";
+        div.innerHTML = `
+          <span>${item.name} (${item.p}g P | ${item.kcal} kcal${extraInfo})</span>
+          <button class="remove-btn" style="width:26px;height:26px;" onclick="deleteCustomItem('${item.id}')">×</button>
+        `;
+        container.appendChild(div);
+      });
+    }
+
+    function saveState() {
+      const state = {
+        lastActiveDate: lastActiveDate || getTodayISO(),
+        creatine: document.getElementById("creatineCheck").checked,
+        magnesium: document.getElementById("magnesiumCheck").checked,
+        trainingDay: document.getElementById("trainingCheck").checked,
+        skyrG: document.getElementById("skyrG").value,
+        topfenG: document.getElementById("topfenG").value,
+        cottageCups: document.getElementById("cottageCups").value,
+        isoScoops: document.getElementById("isoScoops").value,
+        eggSize: document.getElementById("eggSize").value,
+        eggCount: document.getElementById("eggCount").value,
+        freeProt: document.getElementById("freeProt").value,
+        freeKcal: document.getElementById("freeKcal").value,
+        freeFiber: document.getElementById("freeFiber").value,
+        freeSugar: document.getElementById("freeSugar").value,
+        slotState: slotState
+      };
+      safeSetStorage(STORAGE_KEY_STATE, JSON.stringify(state));
+    }
+
+    function loadState() {
+      try {
+        const savedCustom = safeGetStorage(STORAGE_KEY_CUSTOM);
+        if (savedCustom) {
+          const parsed = JSON.parse(savedCustom);
+          const mergedMap = new Map();
+          [...BAKED_CUSTOM_ITEMS, ...parsed].forEach(item => {
+            const lower = (item.name || "").toLowerCase();
+            const isMigrated =
+              LEGACY_ID_MAP[item.id] ||
+              lower.includes("spaghetti mit basilikumpesto") ||
+              lower.includes("kasnocken") ||
+              lower.includes("olivenciabatta") ||
+              lower.includes("sealty peanut") ||
+              lower.includes("salty peanut") ||
+              lower.includes("esn designer") ||
+              lower.includes("esn goat") ||
+              lower.includes("lemon cheesecake") ||
+              lower.includes("mango getrocknet");
+            if (!isMigrated) {
+              mergedMap.set(item.id, { f: 0, s: 0, ...item });
+            }
+          });
+          customItems = Array.from(mergedMap.values());
+          safeSetStorage(STORAGE_KEY_CUSTOM, JSON.stringify(customItems));
+        }
+      } catch (e) {}
+
+      try {
+        const saved = safeGetStorage(STORAGE_KEY_STATE);
+        if (saved) {
+          const s = JSON.parse(saved);
+          lastActiveDate = s.lastActiveDate || getTodayISO();
+          document.getElementById("creatineCheck").checked = !!s.creatine;
+          document.getElementById("magnesiumCheck").checked = !!s.magnesium;
+          document.getElementById("trainingCheck").checked = !!s.trainingDay;
+          document.getElementById("skyrG").value = s.skyrG ?? 0;
+          document.getElementById("topfenG").value = s.topfenG ?? 0;
+          document.getElementById("cottageCups").value = s.cottageCups ?? 0;
+          document.getElementById("isoScoops").value = s.isoScoops ?? 0;
+
+          if (s.eggCount !== undefined) {
+            document.getElementById("eggSize").value = s.eggSize || "M";
+            document.getElementById("eggCount").value = s.eggCount ?? 0;
+          } else {
+            const oldM = parseFloat(s.eggM) || 0;
+            const oldL = parseFloat(s.eggL) || 0;
+            if (oldL > 0 && oldM === 0) {
+              document.getElementById("eggSize").value = "L";
+              document.getElementById("eggCount").value = oldL;
+            } else {
+              document.getElementById("eggSize").value = "M";
+              document.getElementById("eggCount").value = oldM + oldL;
+            }
+          }
+
+          document.getElementById("freeProt").value = s.freeProt ?? 0;
+          document.getElementById("freeKcal").value = s.freeKcal ?? 0;
+          document.getElementById("freeFiber").value = s.freeFiber ?? 0;
+          document.getElementById("freeSugar").value = s.freeSugar ?? 0;
+
+          if (s.slotState) {
+            CATEGORIES.forEach(cat => {
+              if (s.slotState[cat] && s.slotState[cat].length > 0) {
+                slotState[cat] = s.slotState[cat].map(sl => ({
+                  itemId: LEGACY_ID_MAP[sl.itemId] || sl.itemId,
+                  qty: sl.qty
+                }));
+              }
+            });
+          }
+        } else {
+          lastActiveDate = getTodayISO();
+        }
+      } catch (e) {
+        lastActiveDate = getTodayISO();
+      }
+    }
+
+    function resetDay() {
+      lastActiveDate = getTodayISO();
+      document.getElementById("creatineCheck").checked = false;
+      document.getElementById("magnesiumCheck").checked = false;
+      document.getElementById("trainingCheck").checked = false;
+      document.getElementById("skyrG").value = 0;
+      document.getElementById("topfenG").value = 0;
+      document.getElementById("cottageCups").value = 0;
+      document.getElementById("isoScoops").value = 0;
+      document.getElementById("eggSize").value = "M";
+      document.getElementById("eggCount").value = 0;
+      document.getElementById("freeProt").value = 0;
+      document.getElementById("freeKcal").value = 0;
+      document.getElementById("freeFiber").value = 0;
+      document.getElementById("freeSugar").value = 0;
+      slotState = {
+        bread: [{ itemId: "none", qty: 1 }],
+        spread: [{ itemId: "none", qty: 1 }],
+        topping: [{ itemId: "none", qty: 1 }],
+        meal: [{ itemId: "none", qty: 1 }],
+        sweet: [{ itemId: "none", qty: 1 }],
+        fruit: [{ itemId: "none", qty: 1 }],
+        veg: [{ itemId: "none", qty: 1 }]
+      };
+      document.getElementById("dayChangeBanner").style.display = "none";
+      clearQuickSearch();
+      closeSummaryBox();
+      renderSlots();
+      updateAll();
+      showToast("Tag zurückgesetzt!");
+    }
+
+    function closeSummaryBox() {
+      const box = document.getElementById("summaryBox");
+      if (box) box.style.display = "none";
+    }
+
+    function legacyCopy(text) {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "fixed";
+      ta.style.top = "-9999px";
+      ta.style.left = "-9999px";
+      document.body.appendChild(ta);
+      ta.focus();
+      ta.select();
+      ta.setSelectionRange(0, text.length);
+      let success = false;
+      try {
+        success = document.execCommand("copy");
+      } catch (e) {
+        success = false;
+      }
+      document.body.removeChild(ta);
+      return success;
+    }
+
+    function copySummary() {
+      const itemsLogged = [];
+      const skyrG = parseFloat(document.getElementById("skyrG").value) || 0;
+      const topfenG = parseFloat(document.getElementById("topfenG").value) || 0;
+      const cottageCups = parseFloat(document.getElementById("cottageCups").value) || 0;
+      const isoScoops = parseFloat(document.getElementById("isoScoops").value) || 0;
+      const eggSize = document.getElementById("eggSize").value || "M";
+      const eggCount = parseFloat(document.getElementById("eggCount").value) || 0;
+
+      if (skyrG > 0) itemsLogged.push(`${skyrG}g Skyr natur`);
+      if (topfenG > 0) itemsLogged.push(`${topfenG}g Magertopfen`);
+      if (cottageCups > 0) itemsLogged.push(`${cottageCups} Becher Cottage Cheese`);
+      if (isoScoops > 0) itemsLogged.push(`${isoScoops} Scoop(s) ESN IsoClear`);
+      if (eggCount > 0) itemsLogged.push(`${eggCount}x Ei (Größe ${eggSize})`);
+
+      CATEGORIES.forEach(cat => {
+        const list = getMergedCategory(cat);
+        (slotState[cat] || []).forEach(slot => {
+          if (slot.itemId !== "none" && slot.qty > 0) {
+            const found = list.find(x => x.id === slot.itemId);
+            if (found) itemsLogged.push(`${slot.qty}x ${found.name}`);
+          }
+        });
+      });
+
+      const freeP = parseFloat(document.getElementById("freeProt").value) || 0;
+      const freeK = parseFloat(document.getElementById("freeKcal").value) || 0;
+      const freeF = parseFloat(document.getElementById("freeFiber").value) || 0;
+      const freeS = parseFloat(document.getElementById("freeSugar").value) || 0;
+      if (freeP !== 0 || freeK !== 0 || freeF !== 0 || freeS !== 0) {
+        const extra = (freeF || freeS) ? ` | 🌾${freeF}g 🍬${freeS}g` : "";
+        itemsLogged.push(`Freie Eingabe (${freeP}g P | ${freeK} kcal${extra})`);
+      }
+
+      const isTraining = document.getElementById("trainingCheck").checked;
+      const dayModeStr = isTraining ? "🏋️ Trainingstag (Ziel: 2.250 kcal)" : "🚶 Alltagstag (Ziel: 1.900 kcal)";
+      const dateStr = formatFullDate(getTodayISO());
+      const p = document.getElementById("totalProt").textContent;
+      const k = document.getElementById("totalKcal").textContent;
+      const fib = document.getElementById("totalFiber").textContent;
+      const sug = document.getElementById("totalSugar").textContent;
+      const creat = document.getElementById("creatineCheck").checked ? "✅ 5g Kreatin" : "⏳ 5g Kreatin offen";
+      const mag = document.getElementById("magnesiumCheck").checked ? "✅ Magnesium" : "⏳ Magnesium offen";
+      const details = itemsLogged.length > 0 ? "\n📝 Erfasst:\n• " + itemsLogged.join("\n• ") : "";
+
+      const text = `📊 Tagesbilanz Protein-Rechner v23 (${dateStr} | ${dayModeStr}):\n• Protein: ${p} (Ziel: 110–130 g)\n• Kalorien: ${k} kcal\n• 🌾 Ballaststoffe: ${fib} | 🍬 Freier Zucker: ${sug}\n• ${creat} | ${mag}${details}`;
+
+      const copiedSync = legacyCopy(text);
+
+      const box = document.getElementById("summaryBox");
+      const outTa = document.getElementById("summaryTextarea");
+      const statusEl = document.getElementById("summaryBoxStatus");
+      if (box && outTa) {
+        box.style.display = "block";
+        outTa.value = text;
+      }
+
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).then(() => {
+          if (statusEl) statusEl.textContent = "✅ In Zwischenablage kopiert:";
+          showToast("Bilanz in Zwischenablage kopiert!");
+        }).catch(() => {
+          if (statusEl) statusEl.textContent = copiedSync ? "✅ In Zwischenablage kopiert:" : "📋 Text markiert (bitte Kopieren wählen):";
+          if (outTa) { outTa.focus(); outTa.select(); }
+          showToast(copiedSync ? "Bilanz in Zwischenablage kopiert!" : "Text unten markiert!");
+        });
+      } else {
+        if (statusEl) statusEl.textContent = copiedSync ? "✅ In Zwischenablage kopiert:" : "📋 Text markiert (bitte Kopieren wählen):";
+        if (outTa && !copiedSync) { outTa.focus(); outTa.select(); }
+        showToast(copiedSync ? "Bilanz in Zwischenablage kopiert!" : "Text unten zum Kopieren bereit!");
+      }
+    }
+
+    function exportHTML() {
+      const cloneDoc = document.documentElement.cloneNode(true);
+      CATEGORIES.forEach(cat => {
+        const c = cloneDoc.querySelector("#" + cat + "SlotsContainer");
+        if (c) c.innerHTML = "";
+      });
+      const cl = cloneDoc.querySelector("#customListRender");
+      if (cl) cl.innerHTML = "";
+      const sr = cloneDoc.querySelector("#searchResults");
+      if (sr) { sr.innerHTML = ""; sr.style.display = "none"; }
+      const sq = cloneDoc.querySelector("#quickSearchInput");
+      if (sq) sq.setAttribute("value", "");
+      const sb = cloneDoc.querySelector("#summaryBox");
+      if (sb) sb.style.display = "none";
+      const db = cloneDoc.querySelector("#dayChangeBanner");
+      if (db) db.style.display = "none";
+      const toastEl = cloneDoc.querySelector("#toast");
+      if (toastEl) {
+        toastEl.style.display = "none";
+        toastEl.textContent = "";
+      }
+
+      const scriptEl = cloneDoc.querySelector("#appDataScript");
+      if (scriptEl) {
+        scriptEl.textContent = scriptEl.textContent.replace(
+          /const BAKED_CUSTOM_ITEMS = \[.*?\];/s,
+          `const BAKED_CUSTOM_ITEMS = ${JSON.stringify(customItems)};`
+        );
+      }
+
+      const htmlStr = "<!DOCTYPE html>\n" + cloneDoc.outerHTML;
+      const blob = new Blob([htmlStr], { type: "text/html;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "proteinrechner-v23.html";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast("HTML-Datei v23 gespeichert!");
+    }
+
+    window.addEventListener("DOMContentLoaded", () => {
+      initPWA();
+      updateHeaderDate();
+      loadState();
+      renderCustomList();
+      renderSlots();
+      updateAll();
+      checkDayChange();
+    });
+
+    document.addEventListener("visibilitychange", () => {
+      if (!document.hidden) checkDayChange();
+    });
+    window.addEventListener("focus", checkDayChange);
+  </script>
+</body></html>
