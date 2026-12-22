@@ -8,10 +8,10 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="Protein">
   <meta name="application-name" content="Protein">
-  <title>Protein-Rechner v24</title>
+  <title>Protein-Rechner v25</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='112' fill='%230f172a'/%3E%3Crect x='24' y='24' width='464' height='464' rx='92' fill='%231e293b' stroke='%2338bdf8' stroke-width='12'/%3E%3Cpath d='M288 72L136 280h112l-24 160 152-208H264z' fill='%2310b981'/%3E%3C/svg%3E">
   <link rel="apple-touch-icon" id="appleTouchIcon" href="">
-  <link rel="manifest" id="pwaManifestLink" href="data:application/manifest+json;charset=utf-8,%7B%22name%22%3A%22Protein-Rechner%20v24%22%2C%22short_name%22%3A%22Protein%22%2C%22start_url%22%3A%22.%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%230f172a%22%2C%22theme_color%22%3A%22%230f172a%22%2C%22orientation%22%3A%22portrait%22%2C%22icons%22%3A%5B%7B%22src%22%3A%22data%3Aimage%2Fsvg%2Bxml%2C%253Csvg%2520xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%2520viewBox%3D%270%25200%2520512%2520512%27%253E%253Crect%2520width%3D%27512%27%2520height%3D%27512%27%2520rx%3D%27112%27%2520fill%3D%27%25230f172a%27%2F%253E%253Crect%2520x%3D%2724%27%2520y%3D%2724%27%2520width%3D%27464%27%2520height%3D%27464%27%2520rx%3D%2792%27%2520fill%3D%27%25231e293b%27%2520stroke%3D%27%252338bdf8%27%2520stroke-width%3D%2712%27%2F%253E%253Cpath%2520d%3D%27M288%252072L136%2520280h112l-24%2520160%2520152-208H264z%27%2520fill%3D%27%252310b981%27%2F%253E%253C%2Fsvg%253E%22%2C%22sizes%22%3A%22512x512%22%2C%22type%22%3A%22image%2Fsvg%2Bxml%22%2C%22purpose%22%3A%22any%20maskable%22%7D%5D%7D">
+  <link rel="manifest" id="pwaManifestLink" href="data:application/manifest+json;charset=utf-8,%7B%22name%22%3A%22Protein-Rechner%20v25%22%2C%22short_name%22%3A%22Protein%22%2C%22start_url%22%3A%22.%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%230f172a%22%2C%22theme_color%22%3A%22%230f172a%22%2C%22orientation%22%3A%22portrait%22%2C%22icons%22%3A%5B%7B%22src%22%3A%22data%3Aimage%2Fsvg%2Bxml%2C%253Csvg%2520xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%2520viewBox%3D%270%25200%2520512%2520512%27%253E%253Crect%2520width%3D%27512%27%2520height%3D%27512%27%2520rx%3D%27112%27%2520fill%3D%27%25230f172a%27%2F%253E%253Crect%2520x%3D%2724%27%2520y%3D%2724%27%2520width%3D%27464%27%2520height%3D%27464%27%2520rx%3D%2792%27%2520fill%3D%27%25231e293b%27%2520stroke%3D%27%252338bdf8%27%2520stroke-width%3D%2712%27%2F%253E%253Cpath%2520d%3D%27M288%252072L136%2520280h112l-24%2520160%2520152-208H264z%27%2520fill%3D%27%252310b981%27%2F%253E%253C%2Fsvg%253E%22%2C%22sizes%22%3A%22512x512%22%2C%22type%22%3A%22image%2Fsvg%2Bxml%22%2C%22purpose%22%3A%22any%20maskable%22%7D%5D%7D">
   <style>
     :root {
       --bg: #0f172a;
@@ -312,30 +312,35 @@
       font-weight: 700;
     }
     .slot-row select {
-      flex: 1;
       width: 100%;
       min-width: 0;
-      font-size: 0.76rem;
-      padding: 7px 6px;
+      font-size: 0.69rem;
+      line-height: 1.25;
+      padding: 6px 6px;
+      text-overflow: ellipsis;
     }
     .slot-row select option {
-      font-size: 0.76rem;
+      font-size: 0.69rem;
       background: var(--bg);
       color: var(--text);
     }
     .slot-row select optgroup {
-      font-size: 0.75rem;
+      font-size: 0.68rem;
       font-weight: 700;
       color: var(--accent);
       background: #0b1120;
     }
     .egg-select {
       margin-top: 5px;
-      padding: 5px 8px;
-      font-size: 0.76rem;
+      padding: 5px 7px;
+      font-size: 0.70rem;
       font-weight: 600;
       width: 100%;
       max-width: 240px;
+    }
+    #customCat {
+      font-size: 0.72rem;
+      padding: 6px 6px;
     }
     .unit-label {
       font-size: 0.78rem;
@@ -347,9 +352,9 @@
       color: var(--text);
       border: 1px solid var(--border);
       border-radius: 8px;
-      width: 29px;
-      height: 32px;
-      font-size: 1.0rem;
+      width: 27px;
+      height: 29px;
+      font-size: 0.96rem;
       font-weight: 700;
       cursor: pointer;
       display: flex;
@@ -384,17 +389,29 @@
     }
     .slot-row {
       display: flex;
+      flex-direction: column;
       gap: 5px;
-      align-items: center;
-      margin-bottom: 6px;
+      padding-bottom: 8px;
+      margin-bottom: 8px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
     }
     .slot-row:last-child {
       margin-bottom: 0;
+      padding-bottom: 0;
+      border-bottom: none;
     }
     .slot-qty {
-      width: 50px !important;
-      padding: 6px 3px !important;
-      font-size: 0.8rem !important;
+      width: 48px !important;
+      padding: 5px 3px !important;
+      font-size: 0.76rem !important;
+    }
+    .slot-qty.drink-qty {
+      width: 54px !important;
+    }
+    .slot-unit {
+      font-size: 0.70rem;
+      color: var(--muted);
+      margin: 0 1px;
     }
     .add-slot-btn {
       margin-top: 8px;
@@ -413,8 +430,8 @@
       color: #fca5a5;
       border: 1px solid rgba(239, 68, 68, 0.3);
       border-radius: 8px;
-      width: 28px;
-      height: 32px;
+      width: 27px;
+      height: 29px;
       font-weight: 700;
       cursor: pointer;
       flex-shrink: 0;
@@ -552,6 +569,199 @@
       background: var(--card);
       color: var(--text);
     }
+    /* Sticky Header Compact Mode */
+    .sticky-header.compact .progress-wrap,
+    .sticky-header.compact .status-text,
+    .sticky-header.compact .health-strip {
+      display: none;
+    }
+    .sticky-header.compact .stats-grid {
+      margin-bottom: 0;
+    }
+
+    /* Quick Bar (Alle auf/zu + Jump to Drinks/Summary) */
+    .quick-nav {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      align-items: center;
+      margin-bottom: -2px;
+    }
+    .nav-chip {
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      border-radius: 999px;
+      padding: 5px 10px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .nav-chip:active {
+      background: var(--blue);
+      color: #fff;
+      border-color: var(--blue);
+    }
+    .nav-chip.nav-accent {
+      border-color: rgba(56, 189, 248, 0.45);
+      color: var(--accent);
+      background: rgba(56, 189, 248, 0.08);
+    }
+
+    /* Collapsible Cards */
+    .card-title.collapsible {
+      cursor: pointer;
+      user-select: none;
+      margin: 0 0 10px 0;
+      padding: 2px 0;
+    }
+    .card-title-left {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      min-width: 0;
+      flex: 1;
+    }
+    .card-chevron {
+      display: inline-block;
+      font-size: 0.76rem;
+      color: var(--muted);
+      transition: transform 0.2s ease;
+      flex-shrink: 0;
+      width: 12px;
+      text-align: center;
+    }
+    .card.collapsed .card-chevron {
+      transform: rotate(-90deg);
+    }
+    .card.collapsed .card-title.collapsible {
+      margin-bottom: 0;
+    }
+    .card.collapsed .card-body {
+      display: none;
+    }
+    .card-subtitle.has-val {
+      color: #6ee7b7;
+      font-weight: 700;
+    }
+
+    /* Logged Summary Mini-List */
+    .logged-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 9px 10px;
+      margin-bottom: 10px;
+    }
+    .logged-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+    }
+    .logged-list {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      font-size: 0.74rem;
+    }
+    .logged-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      padding: 3px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    }
+    .logged-row:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+    .logged-name {
+      color: #e2e8f0;
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .logged-meta {
+      color: var(--muted);
+      font-size: 0.7rem;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .logged-empty {
+      font-size: 0.73rem;
+      color: var(--muted);
+      font-style: italic;
+    }
+
+    /* Quick drink buttons block */
+    .drink-quick-wrap {
+      margin-bottom: 10px;
+    }
+    .drink-quick-label {
+      font-size: 0.71rem;
+      font-weight: 700;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+      margin-bottom: 5px;
+    }
+    .slot-preview {
+      font-size: 0.69rem;
+      color: #7dd3fc;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    .slot-preview.is-zero {
+      color: var(--muted);
+      font-weight: 400;
+    }
+    .slot-controls-line {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      width: 100%;
+      flex-wrap: wrap;
+    }
+    .slot-controls-right {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      margin-left: auto;
+    }
+    .slot-ml-pills {
+      display: flex;
+      gap: 4px;
+      flex-wrap: wrap;
+    }
+    .ml-pill {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.67rem;
+      font-weight: 600;
+      padding: 3px 6px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .ml-pill:active,
+    .ml-pill.active {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: rgba(56, 189, 248, 0.12);
+    }
+
     .toast {
       position: fixed;
       bottom: 20px;
@@ -574,16 +784,16 @@
 <body>
 
   <!-- STICKY HEADER -->
-  <div class="sticky-header">
+  <div class="sticky-header" id="stickyHeader">
     <div class="header-top">
       <div class="app-title">
         <span>⚡ Protein-Rechner</span>
-        <span class="version-badge">v24</span>
+        <span class="version-badge">v25</span>
       </div>
       <div class="header-toggles">
-        <label class="toggle-pill" id="trainingLabel" title="Garmin-Basis: Alltag Ø 2.150 kcal → Ziel 1.900 kcal | Training Ø 2.515 kcal → Ziel 2.250 kcal">
+        <label class="toggle-pill" id="trainingLabel" title="Garmin-Basis: Alltag Ø 2.150–2.300 kcal → Ziel 2.000 kcal | Training Ø 2.500–2.700 kcal → Ziel 2.350 kcal">
           <input type="checkbox" id="trainingCheck" onchange="updateAll()">
-          <span id="trainingText">🚶 Alltag (1.900)</span>
+          <span id="trainingText">🚶 Alltag (2.000)</span>
         </label>
         <label class="toggle-pill" id="creatineLabel">
           <input type="checkbox" id="creatineCheck" onchange="updateAll()">
@@ -593,6 +803,7 @@
           <input type="checkbox" id="magnesiumCheck" onchange="updateAll()">
           <span>Magnesium</span>
         </label>
+        <button class="fs-btn" onclick="toggleHeaderCompact()" title="Header kompakt schalten" id="hdrCompactBtn">▴</button>
         <button class="fs-btn" onclick="toggleFullScreen()" title="Vollbild-Modus umschalten" id="fsBtn">⛶</button>
       </div>
     </div>
@@ -604,9 +815,9 @@
         <div class="stat-sub" id="protDiff">Noch 110.0 g bis 110g</div>
       </div>
       <div class="stat-box">
-        <div class="stat-label" id="kcalTargetLabel">Kalorien (Ziel 1.900)</div>
+        <div class="stat-label" id="kcalTargetLabel">Kalorien (Ziel 2.000)</div>
         <div class="stat-val" id="totalKcal" style="color: var(--text);">0</div>
-        <div class="stat-sub" id="kcalDiff">Noch 1900 kcal Puffer</div>
+        <div class="stat-sub" id="kcalDiff">Noch 2000 kcal Puffer</div>
       </div>
       <div class="stat-box">
         <div class="stat-label">IsoClear-Joker</div>
@@ -641,12 +852,21 @@
 
   <div class="container">
 
+    <!-- SCHNELLNAVIGATION & ALLE AUF/ZU -->
+    <div class="quick-nav">
+      <button class="nav-chip" onclick="setAllCards(false)">▾ Alle auf</button>
+      <button class="nav-chip" onclick="setAllCards(true)">▴ Alle zu</button>
+      <button class="nav-chip nav-accent" onclick="jumpToCard('card-drink')">🥤 Getränke</button>
+      <button class="nav-chip" onclick="jumpToCard('card-summary')">📋 Bilanz</button>
+    </div>
+
     <!-- 1. FRÜHSTÜCK, MILCHPRODUKTE & SUPPLEMENTS -->
-    <div class="card">
-      <div class="card-title">
-        <span>1. Basis, Milchprodukte &amp; Eier</span>
+    <div class="card" id="card-basis">
+      <div class="card-title collapsible" onclick="toggleCard('card-basis')">
+        <span class="card-title-left"><span class="card-chevron">▾</span><span>1. Basis, Milchprodukte &amp; Eier</span></span>
         <span class="card-subtitle" id="sub1">0.0 g P | 0 kcal</span>
       </div>
+      <div class="card-body">
 
       <!-- Skyr -->
       <div class="item-row">
@@ -725,14 +945,16 @@
           <button class="step-btn" onclick="stepVal('eggCount', 1)">+</button>
         </div>
       </div>
+      </div>
     </div>
 
     <!-- 2. MODULARER BROT-, AUFSTRICH- & BELAG-BAUKASTEN -->
-    <div class="card">
-      <div class="card-title">
-        <span>2. Baukasten: Brot, Aufstrich &amp; Belag</span>
+    <div class="card" id="card-bread">
+      <div class="card-title collapsible" onclick="toggleCard('card-bread')">
+        <span class="card-title-left"><span class="card-chevron">▾</span><span>2. Baukasten: Brot, Aufstrich &amp; Belag</span></span>
         <span class="card-subtitle" id="sub2">0.0 g P | 0 kcal</span>
       </div>
+      <div class="card-body">
 
       <!-- Stufe A: Brot & Gebäck -->
       <div class="slot-block">
@@ -760,14 +982,16 @@
         <div id="toppingSlotsContainer"></div>
         <button class="add-slot-btn" onclick="addSlot('topping')">+ Weiterer Belag</button>
       </div>
+      </div>
     </div>
 
     <!-- 3. HAUPTGERICHTE, SALATE & KOCHBUCH -->
-    <div class="card">
-      <div class="card-title">
-        <span>3. Hauptgerichte, Suppen &amp; Salate</span>
+    <div class="card" id="card-meal">
+      <div class="card-title collapsible" onclick="toggleCard('card-meal')">
+        <span class="card-title-left"><span class="card-chevron">▾</span><span>3. Hauptgerichte, Suppen &amp; Salate</span></span>
         <span class="card-subtitle" id="sub3">0.0 g P | 0 kcal</span>
       </div>
+      <div class="card-body">
       <div class="slot-block">
         <div class="slot-header">
           <span>Gericht &amp; Portionsfaktor (1 = voll, 0.5 = halb)</span>
@@ -775,14 +999,16 @@
         <div id="mealSlotsContainer"></div>
         <button class="add-slot-btn" onclick="addSlot('meal')">+ Weiteres Gericht / Salat / Suppe</button>
       </div>
+      </div>
     </div>
 
     <!-- 4. KAFFEE-BEGLEITER, MEHLSPEISEN & NASCHEN -->
-    <div class="card">
-      <div class="card-title">
-        <span>4. Zum Kaffee, Protein-Snacks &amp; Naschen</span>
+    <div class="card" id="card-sweet">
+      <div class="card-title collapsible" onclick="toggleCard('card-sweet')">
+        <span class="card-title-left"><span class="card-chevron">▾</span><span>4. Zum Kaffee, Protein-Snacks &amp; Naschen</span></span>
         <span class="card-subtitle" id="subSweet">0.0 g P | 0 kcal</span>
       </div>
+      <div class="card-body">
       <div class="slot-block">
         <div class="slot-header">
           <span>Proteinriegel / Mehlspeise / Gebäck (Stück)</span>
@@ -790,14 +1016,16 @@
         <div id="sweetSlotsContainer"></div>
         <button class="add-slot-btn" onclick="addSlot('sweet')">+ Weitere Nascherei / Riegel / Mehlspeise</button>
       </div>
+      </div>
     </div>
 
     <!-- 5. OBST, BEEREN, GEMÜSE & HÜLSENFRÜCHTE -->
-    <div class="card">
-      <div class="card-title">
-        <span>5. Obst, Beeren, Gemüse &amp; Hülsenfrüchte</span>
+    <div class="card" id="card-produce">
+      <div class="card-title collapsible" onclick="toggleCard('card-produce')">
+        <span class="card-title-left"><span class="card-chevron">▾</span><span>5. Obst, Beeren, Gemüse &amp; Hülsenfrüchte</span></span>
         <span class="card-subtitle" id="subProduce">0.0 g P | 0 kcal</span>
       </div>
+      <div class="card-body">
 
       <!-- A) Obst, Beeren & Bowl-Extras -->
       <div class="slot-block">
@@ -816,14 +1044,49 @@
         <div id="vegSlotsContainer"></div>
         <button class="add-slot-btn" onclick="addSlot('veg')">+ Weiteres Gemüse / Bohnen</button>
       </div>
+      </div>
     </div>
 
-    <!-- 6. FREIE KORREKTUR / AUSNAHMEN -->
-    <div class="card">
-      <div class="card-title">
-        <span>6. Schnelle Zusatz-Eingabe (Frei)</span>
+    <!-- 6. GETRÄNKE (ML) -->
+    <div class="card" id="card-drink">
+      <div class="card-title collapsible" onclick="toggleCard('card-drink')">
+        <span class="card-title-left"><span class="card-chevron">▾</span><span>6. Getränke (ml)</span></span>
+        <span class="card-subtitle" id="subDrink">0 ml | 0 kcal</span>
+      </div>
+      <div class="card-body">
+        <div class="drink-quick-wrap">
+          <div class="drink-quick-label">1-Klick Schnellauswahl</div>
+          <div class="quick-pills">
+            <button class="q-pill" onclick="quickAddDrink('apfelsaft_gespritzt', 250)">+250 ml Apfelsaft gespr.</button>
+            <button class="q-pill" onclick="quickAddDrink('soda_zitron', 250)">+250 ml Soda Zitron</button>
+            <button class="q-pill" onclick="quickAddDrink('redbull_classic', 250)">+250 ml Red Bull</button>
+            <button class="q-pill" onclick="quickAddDrink('redbull_sugarfree', 250)">+250 ml RB Sugarfree</button>
+            <button class="q-pill" onclick="quickAddDrink('redbull_sudachi', 250)">+250 ml Sudachi Lime</button>
+            <button class="q-pill" onclick="quickAddDrink('redbull_cola', 250)">+250 ml RB Cola</button>
+            <button class="q-pill" onclick="quickAddDrink('bier_maerzen', 500)">+500 ml Bier</button>
+            <button class="q-pill" onclick="quickAddDrink('aperol_spritz', 200)">+200 ml Aperol Spritz</button>
+          </div>
+        </div>
+        <div class="slot-block">
+          <div class="slot-header">
+            <span>Getränk &amp; Menge in ml (Werte pro 100 ml)</span>
+          </div>
+          <div id="drinkSlotsContainer"></div>
+          <button class="add-slot-btn" onclick="addSlot('drink')">+ Weiteres Getränk</button>
+        </div>
+        <div class="health-info-note">
+          ℹ️ Richtwerte pro 100 ml. Fruchtsäfte (auch Apfelsaft gespritzt), Energy Drinks, Cola &amp; Aperol zählen beim freien Zucker mit. Bei Sudachi Lime sind Zucker- und Sugarfree-Variante getrennt hinterlegt.
+        </div>
+      </div>
+    </div>
+
+    <!-- 7. FREIE KORREKTUR / AUSNAHMEN -->
+    <div class="card" id="card-free">
+      <div class="card-title collapsible" onclick="toggleCard('card-free')">
+        <span class="card-title-left"><span class="card-chevron">▾</span><span>7. Schnelle Zusatz-Eingabe (Frei)</span></span>
         <span class="card-subtitle" id="sub4">0.0 g P | 0 kcal</span>
       </div>
+      <div class="card-body">
       <div class="free-grid">
         <div class="free-field">
           <label for="freeProt">⚡ Protein (g)</label>
@@ -845,41 +1108,56 @@
       <div class="health-info-note">
         Für Café, Restaurant oder spontane Snacks (Ballaststoffe &amp; freier Zucker optional).
       </div>
+      </div>
     </div>
 
-    <!-- 7. EIGENES GERICHT DAUERHAFT SPEICHERN -->
-    <div class="card">
-      <div class="card-title">
-        <span>7. Eigenen Baustein fest einspeichern</span>
+    <!-- 8. EIGENES GERICHT / GETRÄNK DAUERHAFT SPEICHERN -->
+    <div class="card" id="card-custom">
+      <div class="card-title collapsible" onclick="toggleCard('card-custom')">
+        <span class="card-title-left"><span class="card-chevron">▾</span><span>8. Eigenen Baustein fest einspeichern</span></span>
+        <span class="card-subtitle" id="subCustom">0 gespeichert</span>
       </div>
-      <div style="display:flex; flex-direction:column; gap:8px;">
-        <input type="text" id="customName" placeholder="Name (z.B. 🥞 Topfenpalatschinken, 🌯 Wrap...)">
-        <div style="display:grid; grid-template-columns: 1.3fr 1fr 1fr; gap:8px;">
-          <select id="customCat">
-            <option value="meal">Hauptgericht / Salat</option>
-            <option value="sweet">Kaffee, Riegel &amp; Naschen</option>
-            <option value="fruit">Obst &amp; Bowl-Extras</option>
-            <option value="veg">Gemüse &amp; Bohnen</option>
-            <option value="bread">A) Brot / Gebäck</option>
-            <option value="spread">B) Aufstrich / Pesto</option>
-            <option value="topping">C) Belag</option>
-          </select>
-          <input type="number" id="customProt" placeholder="Protein (g)" step="0.5" style="width:100%;">
-          <input type="number" id="customKcal" placeholder="Kalorien" step="5" style="width:100%;">
+      <div class="card-body">
+        <div style="display:flex; flex-direction:column; gap:8px;">
+          <input type="text" id="customName" placeholder="Name (z.B. 🥞 Topfenpalatschinken, 🥤 Hugo...)">
+          <div style="display:grid; grid-template-columns: 1.3fr 1fr 1fr; gap:8px;">
+            <select id="customCat" onchange="updateCustomUnitHint()">
+              <option value="meal">Hauptgericht / Salat</option>
+              <option value="drink">Getränk (Werte pro 100 ml)</option>
+              <option value="sweet">Kaffee, Riegel &amp; Naschen</option>
+              <option value="fruit">Obst &amp; Bowl-Extras</option>
+              <option value="veg">Gemüse &amp; Bohnen</option>
+              <option value="bread">A) Brot / Gebäck</option>
+              <option value="spread">B) Aufstrich / Pesto</option>
+              <option value="topping">C) Belag</option>
+            </select>
+            <input type="number" id="customProt" placeholder="Protein (g)" step="0.5" style="width:100%;">
+            <input type="number" id="customKcal" placeholder="Kalorien" step="5" style="width:100%;">
+          </div>
+          <div style="display:grid; grid-template-columns: 1fr 1fr; gap:8px;">
+            <input type="number" id="customFiber" placeholder="🌾 Ballastst. g (opt.)" step="0.5" style="width:100%;">
+            <input type="number" id="customSugar" placeholder="🍬 Fr. Zucker g (opt.)" step="0.5" style="width:100%;">
+          </div>
+          <div class="health-info-note" id="customHint" style="margin-top:0;">Werte pro Stück / Portion eingeben.</div>
+          <button class="btn btn-primary" onclick="addCustomItem()">+ Baustein in Liste speichern</button>
         </div>
-        <div style="display:grid; grid-template-columns: 1fr 1fr; gap:8px;">
-          <input type="number" id="customFiber" placeholder="🌾 Ballastst. g (opt.)" step="0.5" style="width:100%;">
-          <input type="number" id="customSugar" placeholder="🍬 Fr. Zucker g (opt.)" step="0.5" style="width:100%;">
-        </div>
-        <button class="btn btn-primary" onclick="addCustomItem()">+ Baustein in Liste speichern</button>
+        <div class="custom-list" id="customListRender"></div>
       </div>
-      <div class="custom-list" id="customListRender"></div>
     </div>
 
-    <!-- 8. AKTIONEN & EXPORT -->
-    <div class="card">
+    <!-- 9. AKTIONEN & EXPORT -->
+    <div class="card" id="card-summary">
       <div class="card-title">
         <span>Tagesabschluss &amp; Backup</span>
+      </div>
+      <div class="logged-box">
+        <div class="logged-header">
+          <span>Heute eingetragen</span>
+          <span id="loggedCount">0 Einträge</span>
+        </div>
+        <div class="logged-list" id="loggedSummaryList">
+          <div class="logged-empty">Noch nichts eingetragen.</div>
+        </div>
       </div>
       <div class="btn-grid">
         <button class="btn btn-green" onclick="copySummary()">📋 Bilanz kopieren</button>
@@ -905,7 +1183,7 @@
   <div class="toast" id="toast" style="display: none;"></div>
 
   <script id="appDataScript">
-    // FEST HINTERLEGTE DATENBANK (VERSION 24 - INKL. HASCHEEHÖRNCHEN, BALLASTSTOFFE [f], FREIER ZUCKER [s] & GEMÜSE-ANKER [veg])
+    // FEST HINTERLEGTE DATENBANK (VERSION 25 - INKL. GETRÄNKE IN ML, NEUE KCAL-ZIELE, EINKLAPPBARE KARTEN & ÜBERSICHT)
     const DEFAULT_DB = {
       bread: [
         { id: "none", name: "— Bitte wählen —", p: 0, kcal: 0, f: 0, s: 0 },
@@ -1099,6 +1377,33 @@
         { id: "gurke", group: "🥦 Frisches Gemüse & Jause-Beilagen", name: "🥒 Gurke (1/3 Salatgurke / Mini-Gurke ~120g)", p: 0.8, kcal: 18, f: 0.8, s: 0, veg: true },
         { id: "selleriestange", group: "🥦 Frisches Gemüse & Jause-Beilagen", name: "🥬✨ Stangensellerie / Selleriestange (1 Stange ~45g)", p: 0.5, kcal: 8, f: 1.0, s: 0, veg: true },
         { id: "essiggurkerl", group: "🥦 Frisches Gemüse & Jause-Beilagen", name: "🥒🌶️ Essiggurkerl / Pfefferoni / Radieschen / Jungzwiebel (~60g)", p: 0.5, kcal: 15, f: 0.8, s: 0.5, veg: true }
+      ],
+      drink: [
+        { id: "none", name: "— Getränk wählen (Werte pro 100 ml) —", p: 0, kcal: 0, f: 0, s: 0 },
+        // ENERGY DRINKS & COLA (pro 100 ml)
+        { id: "redbull_classic", group: "🐂 Energy Drinks & Cola", name: "🐂 Red Bull Energy Drink", p: 0, kcal: 46, f: 0, s: 11.0 },
+        { id: "redbull_sugarfree", group: "🐂 Energy Drinks & Cola", name: "🐂 Red Bull Sugarfree / Zero", p: 0, kcal: 3, f: 0, s: 0 },
+        { id: "redbull_sudachi", group: "🐂 Energy Drinks & Cola", name: "🍋 Red Bull Summer Ed. Sudachi Lime (Zucker)", p: 0, kcal: 46, f: 0, s: 11.0 },
+        { id: "redbull_sudachi_sf", group: "🐂 Energy Drinks & Cola", name: "🍋 Red Bull Summer Ed. Sudachi Lime (Sugarfree)", p: 0, kcal: 3, f: 0, s: 0 },
+        { id: "redbull_edition", group: "🐂 Energy Drinks & Cola", name: "🐂 Red Bull Edition (mit Zucker)", p: 0, kcal: 46, f: 0, s: 11.0 },
+        { id: "redbull_cola", group: "🐂 Energy Drinks & Cola", name: "🥤 Red Bull Organics Simply Cola", p: 0, kcal: 38, f: 0, s: 8.8 },
+        { id: "cola_classic", group: "🐂 Energy Drinks & Cola", name: "🥤 Cola klassisch", p: 0, kcal: 42, f: 0, s: 10.6 },
+        { id: "cola_zero", group: "🐂 Energy Drinks & Cola", name: "🥤 Cola Zero / Light", p: 0, kcal: 0.3, f: 0, s: 0 },
+        // SÄFTE, SCHORLEN & ALKOHOLFREIES (pro 100 ml)
+        { id: "apfelsaft_gespritzt", group: "🍎 Säfte, Schorlen & Alkoholfreies", name: "🍎💧 Apfelsaft gespritzt (50/50)", p: 0, kcal: 23, f: 0, s: 5.2 },
+        { id: "apfelsaft_pur", group: "🍎 Säfte, Schorlen & Alkoholfreies", name: "🍎 Apfelsaft pur", p: 0.1, kcal: 46, f: 0, s: 10.5 },
+        { id: "orangensaft_pur", group: "🍎 Säfte, Schorlen & Alkoholfreies", name: "🍊 Orangensaft pur", p: 0.7, kcal: 45, f: 0, s: 8.8 },
+        { id: "soda_zitron", group: "🍎 Säfte, Schorlen & Alkoholfreies", name: "🍋💧 Soda Zitron", p: 0, kcal: 2, f: 0, s: 0 },
+        { id: "almdudler", group: "🍎 Säfte, Schorlen & Alkoholfreies", name: "🌿 Almdudler Original", p: 0, kcal: 34, f: 0, s: 8.0 },
+        { id: "eistee_pfirsich", group: "🍎 Säfte, Schorlen & Alkoholfreies", name: "🍑 Eistee klassisch", p: 0, kcal: 30, f: 0, s: 7.0 },
+        // BIER, SPRITZ & ALKOHOL (pro 100 ml)
+        { id: "bier_maerzen", group: "🍺 Bier, Spritz & Alkohol", name: "🍺 Bier (Märzen / Helles ~5%)", p: 0.5, kcal: 42, f: 0, s: 0 },
+        { id: "bier_alkoholfrei", group: "🍺 Bier, Spritz & Alkohol", name: "🍺 Alkoholfreies Bier", p: 0.4, kcal: 25, f: 0, s: 2.0 },
+        { id: "radler", group: "🍺 Bier, Spritz & Alkohol", name: "🍺🍋 Radler klassisch", p: 0.2, kcal: 39, f: 0, s: 5.0 },
+        { id: "radler_sauer", group: "🍺 Bier, Spritz & Alkohol", name: "🍺💧 Radler sauer", p: 0.25, kcal: 22, f: 0, s: 0 },
+        { id: "aperol_spritz", group: "🍺 Bier, Spritz & Alkohol", name: "🍹 Aperol Spritz (typ. Mischung)", p: 0, kcal: 90, f: 0, s: 6.5 },
+        { id: "weisser_spritzer", group: "🍺 Bier, Spritz & Alkohol", name: "🍷💧 Weißer Spritzer (50/50)", p: 0, kcal: 36, f: 0, s: 0.2 },
+        { id: "weisswein", group: "🍺 Bier, Spritz & Alkohol", name: "🍷 Weißwein trocken", p: 0.1, kcal: 72, f: 0, s: 0.4 }
       ]
     };
 
@@ -1109,8 +1414,8 @@
     };
 
     const KCAL_TARGETS = {
-      rest: 1900,
-      training: 2250
+      rest: 2000,
+      training: 2350
     };
 
     const LEGACY_ID_MAP = {
@@ -1131,9 +1436,12 @@
     const BAKED_CUSTOM_ITEMS = [];
     const STORAGE_KEY_STATE = "proteinRechner_v7_state";
     const STORAGE_KEY_CUSTOM = "proteinRechner_v7_custom";
-    const CATEGORIES = ["bread", "spread", "topping", "meal", "sweet", "fruit", "veg"];
+    const STORAGE_KEY_UI = "proteinRechner_ui_v25";
+    const CATEGORIES = ["bread", "spread", "topping", "meal", "sweet", "fruit", "veg", "drink"];
+    const COLLAPSIBLE_CARDS = ["card-basis", "card-bread", "card-meal", "card-sweet", "card-produce", "card-drink", "card-free", "card-custom"];
 
     let customItems = [...BAKED_CUSTOM_ITEMS];
+    let uiState = { collapsed: [], headerCompact: false };
     let slotState = {
       bread: [{ itemId: "none", qty: 1 }],
       spread: [{ itemId: "none", qty: 1 }],
@@ -1141,7 +1449,8 @@
       meal: [{ itemId: "none", qty: 1 }],
       sweet: [{ itemId: "none", qty: 1 }],
       fruit: [{ itemId: "none", qty: 1 }],
-      veg: [{ itemId: "none", qty: 1 }]
+      veg: [{ itemId: "none", qty: 1 }],
+      drink: [{ itemId: "none", qty: 250 }]
     };
 
     function safeGetStorage(key) {
@@ -1232,16 +1541,135 @@
       return [...base, ...extra];
     }
 
+    function saveUIState() {
+      safeSetStorage(STORAGE_KEY_UI, JSON.stringify(uiState));
+    }
+
+    function applyUIState() {
+      COLLAPSIBLE_CARDS.forEach(id => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        if (uiState.collapsed.includes(id)) el.classList.add("collapsed");
+        else el.classList.remove("collapsed");
+      });
+      const hdr = document.getElementById("stickyHeader");
+      const btn = document.getElementById("hdrCompactBtn");
+      if (hdr && btn) {
+        if (uiState.headerCompact) {
+          hdr.classList.add("compact");
+          btn.textContent = "▾";
+        } else {
+          hdr.classList.remove("compact");
+          btn.textContent = "▴";
+        }
+      }
+    }
+
+    function loadUIState() {
+      try {
+        const raw = safeGetStorage(STORAGE_KEY_UI);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          uiState = {
+            collapsed: Array.isArray(parsed.collapsed) ? parsed.collapsed : [],
+            headerCompact: !!parsed.headerCompact
+          };
+        }
+      } catch (e) {}
+      applyUIState();
+    }
+
+    function toggleCard(cardId) {
+      const idx = uiState.collapsed.indexOf(cardId);
+      if (idx >= 0) uiState.collapsed.splice(idx, 1);
+      else uiState.collapsed.push(cardId);
+      applyUIState();
+      saveUIState();
+    }
+
+    function setAllCards(collapse) {
+      uiState.collapsed = collapse ? [...COLLAPSIBLE_CARDS] : [];
+      applyUIState();
+      saveUIState();
+    }
+
+    function jumpToCard(cardId) {
+      if (COLLAPSIBLE_CARDS.includes(cardId)) {
+        const idx = uiState.collapsed.indexOf(cardId);
+        if (idx >= 0) {
+          uiState.collapsed.splice(idx, 1);
+          applyUIState();
+          saveUIState();
+        }
+      }
+      const el = document.getElementById(cardId);
+      if (el) {
+        el.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    }
+
+    function toggleHeaderCompact() {
+      uiState.headerCompact = !uiState.headerCompact;
+      applyUIState();
+      saveUIState();
+    }
+
+    function updateCustomUnitHint() {
+      const cat = document.getElementById("customCat").value;
+      const isDrink = cat === "drink";
+      document.getElementById("customProt").placeholder = isDrink ? "P g/100ml" : "Protein (g)";
+      document.getElementById("customKcal").placeholder = isDrink ? "kcal/100ml" : "Kalorien";
+      document.getElementById("customFiber").placeholder = isDrink ? "🌾 g/100ml (opt.)" : "🌾 Ballastst. g (opt.)";
+      document.getElementById("customSugar").placeholder = isDrink ? "🍬 g/100ml (opt.)" : "🍬 Fr. Zucker g (opt.)";
+      document.getElementById("customHint").textContent = isDrink
+        ? "Getränke-Werte pro 100 ml eingeben (z. B. Apfelsaft: 46 kcal, 10.5 g Zucker)."
+        : "Werte pro Stück / Portion eingeben.";
+    }
+
+    function quickAddDrink(itemId, ml) {
+      if (!slotState.drink || slotState.drink.length === 0) {
+        slotState.drink = [{ itemId: "none", qty: 250 }];
+      }
+      const existing = slotState.drink.find(sl => sl.itemId === itemId);
+      const empty = slotState.drink.find(sl => sl.itemId === "none");
+      if (existing) {
+        existing.qty = Math.round((existing.qty + ml) * 100) / 100;
+      } else if (empty) {
+        empty.itemId = itemId;
+        empty.qty = ml;
+      } else {
+        slotState.drink.push({ itemId: itemId, qty: ml });
+      }
+      renderSlots();
+      updateAll();
+      const found = getMergedCategory("drink").find(x => x.id === itemId);
+      showToast(`+${ml} ml ${found ? found.name.replace(/^\S+\s+/, "") : "Getränk"}`);
+    }
+
+    function formatOptionLabel(cat, opt) {
+      if (opt.id === "none") return opt.name;
+      if (cat === "drink") {
+        const parts = [];
+        if (opt.p > 0) parts.push(`${opt.p}g P`);
+        parts.push(`${opt.kcal} kcal`);
+        if (opt.s > 0) parts.push(`${opt.s}g Z`);
+        return `${opt.name} (${parts.join(" | ")} /100ml)`;
+      }
+      return `${opt.name} (${opt.p}g P | ${opt.kcal})`;
+    }
+
     function renderSlots() {
       CATEGORIES.forEach(cat => {
         const container = document.getElementById(cat + "SlotsContainer");
         if (!container) return;
         container.innerHTML = "";
         const optionsList = getMergedCategory(cat);
-        const stepSize = cat === "meal" ? 0.25 : 0.5;
+        const isDrink = cat === "drink";
+        const stepSize = isDrink ? 50 : (cat === "meal" ? 0.25 : 0.5);
+        const defaultQty = isDrink ? 250 : 1;
 
         if (!slotState[cat] || slotState[cat].length === 0) {
-          slotState[cat] = [{ itemId: "none", qty: 1 }];
+          slotState[cat] = [{ itemId: "none", qty: defaultQty }];
         }
 
         slotState[cat].forEach((slot, idx) => {
@@ -1252,9 +1680,7 @@
           const groupsMap = new Map();
 
           optionsList.forEach(opt => {
-            const labelText = opt.id === "none"
-              ? opt.name
-              : `${opt.name} (${opt.p}g P | ${opt.kcal} kcal)`;
+            const labelText = formatOptionLabel(cat, opt);
 
             if (opt.id === "none" || !opt.group) {
               const o = document.createElement("option");
@@ -1282,6 +1708,54 @@
             updateAll();
           };
 
+          const ctrlLine = document.createElement("div");
+          ctrlLine.className = "slot-controls-line";
+
+          const leftSide = document.createElement("div");
+          if (isDrink) {
+            leftSide.className = "slot-ml-pills";
+            leftSide.id = `mlPills_${idx}`;
+            [200, 250, 330, 500].forEach(mlVal => {
+              const pill = document.createElement("button");
+              pill.type = "button";
+              pill.dataset.ml = String(mlVal);
+              pill.className = "ml-pill" + (slot.qty === mlVal ? " active" : "");
+              pill.textContent = `${mlVal}`;
+              pill.onclick = () => {
+                slotState[cat][idx].qty = mlVal;
+                qtyInput.value = mlVal;
+                leftSide.querySelectorAll(".ml-pill").forEach(b => b.classList.remove("active"));
+                pill.classList.add("active");
+                updateAll();
+              };
+              leftSide.appendChild(pill);
+            });
+          } else {
+            const prev = document.createElement("span");
+            prev.className = "slot-preview is-zero";
+            prev.id = `slotPrev_${cat}_${idx}`;
+            prev.textContent = "";
+            leftSide.appendChild(prev);
+          }
+
+          const rightSide = document.createElement("div");
+          rightSide.className = "slot-controls-right";
+
+          if (isDrink) {
+            const prevD = document.createElement("span");
+            prevD.className = "slot-preview is-zero";
+            prevD.id = `slotPrev_${cat}_${idx}`;
+            prevD.style.marginRight = "3px";
+            rightSide.appendChild(prevD);
+          }
+
+          const syncMlActive = (val) => {
+            if (!isDrink) return;
+            leftSide.querySelectorAll(".ml-pill").forEach(b => {
+              b.classList.toggle("active", Number(b.dataset.ml) === val);
+            });
+          };
+
           const minusBtn = document.createElement("button");
           minusBtn.className = "step-btn";
           minusBtn.textContent = "-";
@@ -1289,17 +1763,20 @@
             const next = Math.max(0, Math.round((slotState[cat][idx].qty - stepSize) * 100) / 100);
             slotState[cat][idx].qty = next;
             qtyInput.value = next;
+            syncMlActive(next);
             updateAll();
           };
 
           const qtyInput = document.createElement("input");
           qtyInput.type = "number";
-          qtyInput.className = "slot-qty";
+          qtyInput.className = isDrink ? "slot-qty drink-qty" : "slot-qty";
           qtyInput.min = "0";
           qtyInput.step = String(stepSize);
           qtyInput.value = slot.qty;
           qtyInput.oninput = (e) => {
-            slotState[cat][idx].qty = parseFloat(e.target.value) || 0;
+            const v = parseFloat(e.target.value) || 0;
+            slotState[cat][idx].qty = v;
+            syncMlActive(v);
             updateAll();
           };
 
@@ -1310,13 +1787,19 @@
             const next = Math.round((slotState[cat][idx].qty + stepSize) * 100) / 100;
             slotState[cat][idx].qty = next;
             qtyInput.value = next;
+            syncMlActive(next);
             updateAll();
           };
 
-          row.appendChild(sel);
-          row.appendChild(minusBtn);
-          row.appendChild(qtyInput);
-          row.appendChild(plusBtn);
+          rightSide.appendChild(minusBtn);
+          rightSide.appendChild(qtyInput);
+          if (isDrink) {
+            const u = document.createElement("span");
+            u.className = "slot-unit";
+            u.textContent = "ml";
+            rightSide.appendChild(u);
+          }
+          rightSide.appendChild(plusBtn);
 
           if (slotState[cat].length > 1) {
             const delBtn = document.createElement("button");
@@ -1327,16 +1810,21 @@
               renderSlots();
               updateAll();
             };
-            row.appendChild(delBtn);
+            rightSide.appendChild(delBtn);
           }
 
+          ctrlLine.appendChild(leftSide);
+          ctrlLine.appendChild(rightSide);
+
+          row.appendChild(sel);
+          row.appendChild(ctrlLine);
           container.appendChild(row);
         });
       });
     }
 
     function addSlot(cat) {
-      slotState[cat].push({ itemId: "none", qty: 1 });
+      slotState[cat].push({ itemId: "none", qty: cat === "drink" ? 250 : 1 });
       renderSlots();
       updateAll();
     }
@@ -1356,20 +1844,118 @@
 
     function calcCategoryTotals(cat) {
       const list = getMergedCategory(cat);
-      let p = 0, kcal = 0, f = 0, s = 0, vegCount = 0;
-      (slotState[cat] || []).forEach(slot => {
+      const isDrink = cat === "drink";
+      let p = 0, kcal = 0, f = 0, s = 0, vegCount = 0, ml = 0;
+      (slotState[cat] || []).forEach((slot, idx) => {
         const found = list.find(x => x.id === slot.itemId);
+        const prevEl = document.getElementById(`slotPrev_${cat}_${idx}`);
         if (found && found.id !== "none" && slot.qty > 0) {
-          p += (found.p || 0) * slot.qty;
-          kcal += (found.kcal || 0) * slot.qty;
-          f += (found.f || 0) * slot.qty;
-          s += (found.s || 0) * slot.qty;
-          if (found.veg || cat === "veg") {
-            vegCount += slot.qty;
+          const factor = isDrink ? (slot.qty / 100) : slot.qty;
+          const ip = (found.p || 0) * factor;
+          const ik = (found.kcal || 0) * factor;
+          const ifib = (found.f || 0) * factor;
+          const isug = (found.s || 0) * factor;
+          p += ip;
+          kcal += ik;
+          f += ifib;
+          s += isug;
+          if (isDrink) ml += slot.qty;
+          if (found.veg || cat === "veg") vegCount += slot.qty;
+          if (prevEl) {
+            prevEl.classList.remove("is-zero");
+            if (isDrink) {
+              prevEl.textContent = `${Math.round(ik)} kcal${isug >= 0.5 ? " · " + Math.round(isug) + "g Z" : ""}`;
+            } else {
+              prevEl.textContent = `→ ${ip.toFixed(1)} g P | ${Math.round(ik)} kcal`;
+            }
           }
+        } else if (prevEl) {
+          prevEl.classList.add("is-zero");
+          prevEl.textContent = "";
         }
       });
-      return { p, kcal, f, s, vegCount };
+      return { p, kcal, f, s, vegCount, ml };
+    }
+
+    function setSubStatus(elId, text, hasVal) {
+      const el = document.getElementById(elId);
+      if (!el) return;
+      el.textContent = text;
+      if (hasVal) el.classList.add("has-val");
+      else el.classList.remove("has-val");
+    }
+
+    function getLoggedEntries() {
+      const entries = [];
+      const skyrG = parseFloat(document.getElementById("skyrG").value) || 0;
+      const topfenG = parseFloat(document.getElementById("topfenG").value) || 0;
+      const cottageCups = parseFloat(document.getElementById("cottageCups").value) || 0;
+      const isoScoops = parseFloat(document.getElementById("isoScoops").value) || 0;
+      const eggSize = document.getElementById("eggSize").value || "M";
+      const eggCount = parseFloat(document.getElementById("eggCount").value) || 0;
+      const eggData = EGG_VALUES[eggSize] || EGG_VALUES.M;
+
+      if (skyrG > 0) entries.push({ label: `${skyrG}g Skyr natur`, p: skyrG * 0.11, kcal: skyrG * 0.65 });
+      if (topfenG > 0) entries.push({ label: `${topfenG}g Magertopfen`, p: topfenG * 0.125, kcal: topfenG * 0.70 });
+      if (cottageCups > 0) entries.push({ label: `${cottageCups} Becher Cottage Cheese`, p: cottageCups * 25.0, kcal: cottageCups * 180 });
+      if (isoScoops > 0) entries.push({ label: `${isoScoops} Scoop(s) ESN IsoClear`, p: isoScoops * 25.0, kcal: isoScoops * 105 });
+      if (eggCount > 0) entries.push({ label: `${eggCount}x Ei (Größe ${eggSize})`, p: eggCount * eggData.p, kcal: eggCount * eggData.kcal });
+
+      CATEGORIES.forEach(cat => {
+        const list = getMergedCategory(cat);
+        const isDrink = cat === "drink";
+        (slotState[cat] || []).forEach(slot => {
+          if (slot.itemId !== "none" && slot.qty > 0) {
+            const found = list.find(x => x.id === slot.itemId);
+            if (found) {
+              const factor = isDrink ? (slot.qty / 100) : slot.qty;
+              const prefix = isDrink ? `${slot.qty} ml ` : `${slot.qty}x `;
+              entries.push({
+                label: `${prefix}${found.name}`,
+                p: (found.p || 0) * factor,
+                kcal: (found.kcal || 0) * factor,
+                s: (found.s || 0) * factor,
+                isDrink: isDrink
+              });
+            }
+          }
+        });
+      });
+
+      const freeP = parseFloat(document.getElementById("freeProt").value) || 0;
+      const freeK = parseFloat(document.getElementById("freeKcal").value) || 0;
+      const freeF = parseFloat(document.getElementById("freeFiber").value) || 0;
+      const freeS = parseFloat(document.getElementById("freeSugar").value) || 0;
+      if (freeP !== 0 || freeK !== 0 || freeF !== 0 || freeS !== 0) {
+        entries.push({ label: "Freie Eingabe", p: freeP, kcal: freeK, s: freeS, f: freeF, isFree: true });
+      }
+      return entries;
+    }
+
+    function renderLoggedSummary(entries) {
+      const box = document.getElementById("loggedSummaryList");
+      const countEl = document.getElementById("loggedCount");
+      if (!box || !countEl) return;
+      countEl.textContent = entries.length === 1 ? "1 Eintrag" : `${entries.length} Einträge`;
+      if (entries.length === 0) {
+        box.innerHTML = `<div class="logged-empty">Noch nichts eingetragen.</div>`;
+        return;
+      }
+      box.innerHTML = "";
+      entries.forEach(item => {
+        const row = document.createElement("div");
+        row.className = "logged-row";
+        const nameSpan = document.createElement("span");
+        nameSpan.className = "logged-name";
+        nameSpan.textContent = item.label;
+        const metaSpan = document.createElement("span");
+        metaSpan.className = "logged-meta";
+        const zStr = (item.isDrink && item.s >= 0.5) ? ` · ${Math.round(item.s)}g Z` : "";
+        metaSpan.textContent = `${item.p.toFixed(1)}g P | ${Math.round(item.kcal)} kcal${zStr}`;
+        row.appendChild(nameSpan);
+        row.appendChild(metaSpan);
+        box.appendChild(row);
+      });
     }
 
     function updateHealthFeedback(totalK, totalF, totalS, vegCount) {
@@ -1450,12 +2036,12 @@
 
       if (trainingCheck) {
         trainingLabel.classList.add("checked-blue");
-        trainingText.textContent = "🏋️ Training (2.250)";
-        document.getElementById("kcalTargetLabel").textContent = "Kalorien (Ziel 2.250)";
+        trainingText.textContent = "🏋️ Training (2.350)";
+        document.getElementById("kcalTargetLabel").textContent = "Kalorien (Ziel 2.350)";
       } else {
         trainingLabel.classList.remove("checked-blue");
-        trainingText.textContent = "🚶 Alltag (1.900)";
-        document.getElementById("kcalTargetLabel").textContent = "Kalorien (Ziel 1.900)";
+        trainingText.textContent = "🚶 Alltag (2.000)";
+        document.getElementById("kcalTargetLabel").textContent = "Kalorien (Ziel 2.000)";
       }
 
       // Section 1
@@ -1471,7 +2057,7 @@
       const k1 = (skyrG * 0.65) + (topfenG * 0.70) + (cottageCups * 180) + (isoScoops * 105) + (eggCount * eggData.kcal);
       const f1 = 0;
       const s1 = 0;
-      document.getElementById("sub1").textContent = `${p1.toFixed(1)} g P | ${Math.round(k1)} kcal`;
+      setSubStatus("sub1", `${p1.toFixed(1)} g P | ${Math.round(k1)} kcal`, p1 > 0 || k1 > 0);
 
       // Section 2
       const bTot = calcCategoryTotals("bread");
@@ -1481,35 +2067,45 @@
       const k2 = bTot.kcal + sTot.kcal + tTot.kcal;
       const f2 = bTot.f + sTot.f + tTot.f;
       const su2 = bTot.s + sTot.s + tTot.s;
-      document.getElementById("sub2").textContent = `${p2.toFixed(1)} g P | ${Math.round(k2)} kcal`;
+      setSubStatus("sub2", `${p2.toFixed(1)} g P | ${Math.round(k2)} kcal`, p2 > 0 || k2 > 0);
 
       // Section 3
       const mTot = calcCategoryTotals("meal");
-      document.getElementById("sub3").textContent = `${mTot.p.toFixed(1)} g P | ${Math.round(mTot.kcal)} kcal`;
+      setSubStatus("sub3", `${mTot.p.toFixed(1)} g P | ${Math.round(mTot.kcal)} kcal`, mTot.p > 0 || mTot.kcal > 0);
 
       // Section 4 (Sweet / Coffee)
       const swTot = calcCategoryTotals("sweet");
-      document.getElementById("subSweet").textContent = `${swTot.p.toFixed(1)} g P | ${Math.round(swTot.kcal)} kcal`;
+      setSubStatus("subSweet", `${swTot.p.toFixed(1)} g P | ${Math.round(swTot.kcal)} kcal`, swTot.p > 0 || swTot.kcal > 0);
 
       // Section 5 (Fruit & Veg)
       const frTot = calcCategoryTotals("fruit");
       const vgTot = calcCategoryTotals("veg");
       const pProduce = frTot.p + vgTot.p;
       const kProduce = frTot.kcal + vgTot.kcal;
-      document.getElementById("subProduce").textContent = `${pProduce.toFixed(1)} g P | ${Math.round(kProduce)} kcal`;
+      setSubStatus("subProduce", `${pProduce.toFixed(1)} g P | ${Math.round(kProduce)} kcal`, pProduce > 0 || kProduce > 0);
 
-      // Section 6 (Free)
+      // Section 6 (Drinks)
+      const drTot = calcCategoryTotals("drink");
+      setSubStatus(
+        "subDrink",
+        drTot.p > 0
+          ? `${Math.round(drTot.ml)} ml | ${drTot.p.toFixed(1)} g P | ${Math.round(drTot.kcal)} kcal`
+          : `${Math.round(drTot.ml)} ml | ${Math.round(drTot.kcal)} kcal`,
+        drTot.ml > 0
+      );
+
+      // Section 7 (Free)
       const freeP = parseFloat(document.getElementById("freeProt").value) || 0;
       const freeK = parseFloat(document.getElementById("freeKcal").value) || 0;
       const freeF = parseFloat(document.getElementById("freeFiber").value) || 0;
       const freeS = parseFloat(document.getElementById("freeSugar").value) || 0;
-      document.getElementById("sub4").textContent = `${freeP.toFixed(1)} g P | ${Math.round(freeK)} kcal`;
+      setSubStatus("sub4", `${freeP.toFixed(1)} g P | ${Math.round(freeK)} kcal`, freeP !== 0 || freeK !== 0 || freeF !== 0 || freeS !== 0);
 
       // Totals
-      const totalP = p1 + p2 + mTot.p + swTot.p + pProduce + freeP;
-      const totalK = Math.round(k1 + k2 + mTot.kcal + swTot.kcal + kProduce + freeK);
-      const totalF = f1 + f2 + mTot.f + swTot.f + frTot.f + vgTot.f + freeF;
-      const totalS = s1 + su2 + mTot.s + swTot.s + frTot.s + vgTot.s + freeS;
+      const totalP = p1 + p2 + mTot.p + swTot.p + pProduce + drTot.p + freeP;
+      const totalK = Math.round(k1 + k2 + mTot.kcal + swTot.kcal + kProduce + drTot.kcal + freeK);
+      const totalF = f1 + f2 + mTot.f + swTot.f + frTot.f + vgTot.f + drTot.f + freeF;
+      const totalS = s1 + su2 + mTot.s + swTot.s + frTot.s + vgTot.s + drTot.s + freeS;
       const totalVegCount = tTot.vegCount + mTot.vegCount + vgTot.vegCount;
 
       document.getElementById("totalProt").textContent = `${totalP.toFixed(1)} g`;
@@ -1562,6 +2158,7 @@
         statusMsg.textContent = "Bonus / Über Ziel (> 130 g)";
       }
 
+      renderLoggedSummary(getLoggedEntries());
       updateHealthFeedback(totalK, totalF, totalS, totalVegCount);
       saveState();
     }
@@ -1616,15 +2213,18 @@
 
     function renderCustomList() {
       const container = document.getElementById("customListRender");
+      const subEl = document.getElementById("subCustom");
+      if (subEl) subEl.textContent = `${customItems.length} gespeichert`;
       container.innerHTML = "";
       if (customItems.length === 0) return;
 
       customItems.forEach(item => {
         const div = document.createElement("div");
         div.className = "custom-tag";
+        const unitSuffix = item.cat === "drink" ? " /100ml" : "";
         const extraInfo = (item.f || item.s) ? ` | 🌾${item.f || 0}g 🍬${item.s || 0}g` : "";
         div.innerHTML = `
-          <span>${item.name} (${item.p}g P | ${item.kcal} kcal${extraInfo})</span>
+          <span>${item.name} (${item.p}g P | ${item.kcal} kcal${extraInfo}${unitSuffix})</span>
           <button class="remove-btn" style="width:26px;height:26px;" onclick="deleteCustomItem('${item.id}')">×</button>
         `;
         container.appendChild(div);
@@ -1748,7 +2348,8 @@
         meal: [{ itemId: "none", qty: 1 }],
         sweet: [{ itemId: "none", qty: 1 }],
         fruit: [{ itemId: "none", qty: 1 }],
-        veg: [{ itemId: "none", qty: 1 }]
+        veg: [{ itemId: "none", qty: 1 }],
+        drink: [{ itemId: "none", qty: 250 }]
       };
       closeSummaryBox();
       renderSlots();
@@ -1807,10 +2408,13 @@
 
       CATEGORIES.forEach(cat => {
         const list = getMergedCategory(cat);
+        const isDrink = cat === "drink";
         (slotState[cat] || []).forEach(slot => {
           if (slot.itemId !== "none" && slot.qty > 0) {
             const found = list.find(x => x.id === slot.itemId);
-            if (found) itemsLogged.push(`${slot.qty}x ${found.name}`);
+            if (found) {
+              itemsLogged.push(isDrink ? `${slot.qty} ml ${found.name}` : `${slot.qty}x ${found.name}`);
+            }
           }
         });
       });
@@ -1825,7 +2429,7 @@
       }
 
       const isTraining = document.getElementById("trainingCheck").checked;
-      const dayModeStr = isTraining ? "🏋️ Trainingstag (Ziel: 2.250 kcal)" : "🚶 Alltagstag (Ziel: 1.900 kcal)";
+      const dayModeStr = isTraining ? "🏋️ Trainingstag (Ziel: 2.350 kcal)" : "🚶 Alltagstag (Ziel: 2.000 kcal)";
       const dateStr = getFormattedDate();
       const p = document.getElementById("totalProt").textContent;
       const k = document.getElementById("totalKcal").textContent;
@@ -1835,7 +2439,9 @@
       const magn = document.getElementById("magnesiumCheck").checked ? "✅ Magnesium erledigt" : "⏳ Magnesium offen";
       const details = itemsLogged.length > 0 ? "\n📝 Erfasst:\n• " + itemsLogged.join("\n• ") : "";
 
-      const text = `📊 Tagesbilanz Protein-Rechner v24 (${dateStr} | ${dayModeStr}):\n• Protein: ${p} (Ziel: 110–130 g)\n• Kalorien: ${k} kcal\n• 🌾 Ballaststoffe: ${fib} | 🍬 Freier Zucker: ${sug}\n• ${creat} | ${magn}${details}`;
+      const drMl = Math.round(calcCategoryTotals("drink").ml);
+      const drStr = drMl > 0 ? ` | 🥤 Getränke: ${drMl} ml` : "";
+      const text = `📊 Tagesbilanz Protein-Rechner v25 (${dateStr} | ${dayModeStr}):\n• Protein: ${p} (Ziel: 110–130 g)\n• Kalorien: ${k} kcal\n• 🌾 Ballaststoffe: ${fib} | 🍬 Freier Zucker: ${sug}${drStr}\n• ${creat} | ${magn}${details}`;
 
       const copiedSync = legacyCopy(text);
 
@@ -1873,6 +2479,12 @@
       if (customRender) customRender.innerHTML = "";
       const summaryBox = cloneDoc.getElementById("summaryBox");
       if (summaryBox) summaryBox.style.display = "none";
+      const loggedList = cloneDoc.getElementById("loggedSummaryList");
+      if (loggedList) loggedList.innerHTML = '<div class="logged-empty">Noch nichts eingetragen.</div>';
+      COLLAPSIBLE_CARDS.forEach(id => {
+        const card = cloneDoc.getElementById(id);
+        if (card) card.classList.remove("collapsed");
+      });
       const toastEl = cloneDoc.getElementById("toast");
       if (toastEl) toastEl.style.display = "none";
 
@@ -1898,7 +2510,7 @@
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url;
-      a.download = "proteinrechner-v24.html";
+      a.download = "proteinrechner-v25.html";
       document.body.appendChild(a);
       a.click();
       document.body.removeChild(a);
@@ -1907,7 +2519,9 @@
     }
 
     initPWA();
+    loadUIState();
     loadState();
+    updateCustomUnitHint();
     renderCustomList();
     renderSlots();
     updateAll();
