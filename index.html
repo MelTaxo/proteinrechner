@@ -8,10 +8,10 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="Protein">
   <meta name="application-name" content="Protein">
-  <title>Protein-Rechner v26</title>
+  <title>Protein-Rechner v27</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='112' fill='%230f172a'/%3E%3Crect x='24' y='24' width='464' height='464' rx='92' fill='%231e293b' stroke='%2338bdf8' stroke-width='12'/%3E%3Cpath d='M288 72L136 280h112l-24 160 152-208H264z' fill='%2310b981'/%3E%3C/svg%3E">
   <link rel="apple-touch-icon" id="appleTouchIcon" href="">
-  <link rel="manifest" id="pwaManifestLink" href="data:application/manifest+json;charset=utf-8,%7B%22name%22%3A%22Protein-Rechner%20v26%22%2C%22short_name%22%3A%22Protein%22%2C%22start_url%22%3A%22.%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%230f172a%22%2C%22theme_color%22%3A%22%230f172a%22%2C%22orientation%22%3A%22portrait%22%2C%22icons%22%3A%5B%7B%22src%22%3A%22data%3Aimage%2Fsvg%2Bxml%2C%253Csvg%2520xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%2520viewBox%3D%270%25200%2520512%2520512%27%253E%253Crect%2520width%3D%27512%27%2520height%3D%27512%27%2520rx%3D%27112%27%2520fill%3D%27%25230f172a%27%2F%253E%253Crect%2520x%3D%2724%27%2520y%3D%2724%27%2520width%3D%27464%27%2520height%3D%27464%27%2520rx%3D%2792%27%2520fill%3D%27%25231e293b%27%2520stroke%3D%27%252338bdf8%27%2520stroke-width%3D%2712%27%2F%253E%253Cpath%2520d%3D%27M288%252072L136%2520280h112l-24%2520160%2520152-208H264z%27%2520fill%3D%27%252310b981%27%2F%253E%253C%2Fsvg%253E%22%2C%22sizes%22%3A%22512x512%22%2C%22type%22%3A%22image%2Fsvg%2Bxml%22%2C%22purpose%22%3A%22any%20maskable%22%7D%5D%7D">
+  <link rel="manifest" id="pwaManifestLink" href="data:application/manifest+json;charset=utf-8,%7B%22name%22%3A%22Protein-Rechner%20v27%22%2C%22short_name%22%3A%22Protein%22%2C%22start_url%22%3A%22.%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%230f172a%22%2C%22theme_color%22%3A%22%230f172a%22%2C%22orientation%22%3A%22portrait%22%2C%22icons%22%3A%5B%7B%22src%22%3A%22data%3Aimage%2Fsvg%2Bxml%2C%253Csvg%2520xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%2520viewBox%3D%270%25200%2520512%2520512%27%253E%253Crect%2520width%3D%27512%27%2520height%3D%27512%27%2520rx%3D%27112%27%2520fill%3D%27%25230f172a%27%2F%253E%253Crect%2520x%3D%2724%27%2520y%3D%2724%27%2520width%3D%27464%27%2520height%3D%27464%27%2520rx%3D%2792%27%2520fill%3D%27%25231e293b%27%2520stroke%3D%27%252338bdf8%27%2520stroke-width%3D%2712%27%2F%253E%253Cpath%2520d%3D%27M288%252072L136%2520280h112l-24%2520160%2520152-208H264z%27%2520fill%3D%27%252310b981%27%2F%253E%253C%2Fsvg%253E%22%2C%22sizes%22%3A%22512x512%22%2C%22type%22%3A%22image%2Fsvg%2Bxml%22%2C%22purpose%22%3A%22any%20maskable%22%7D%5D%7D">
   <style>
     :root {
       --bg: #0f172a;
@@ -579,6 +579,144 @@
       margin-bottom: 0;
     }
 
+    /* Global Search Bar */
+    .search-wrap {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 8px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .search-input-row {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 4px 8px;
+      transition: border-color 0.2s ease;
+    }
+    .search-input-row:focus-within {
+      border-color: var(--accent);
+    }
+    .search-icon {
+      font-size: 0.88rem;
+      color: var(--muted);
+      flex-shrink: 0;
+    }
+    .search-input {
+      flex: 1;
+      width: 100%;
+      min-width: 0;
+      background: transparent !important;
+      border: none !important;
+      outline: none;
+      color: var(--text);
+      font-size: 0.84rem;
+      padding: 4px 0 !important;
+    }
+    .search-clear-btn {
+      display: none;
+      background: var(--card-alt);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      width: 24px;
+      height: 24px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      align-items: center;
+      justify-content: center;
+      padding: 0;
+      flex-shrink: 0;
+    }
+    .search-clear-btn.visible {
+      display: inline-flex;
+    }
+    .search-results {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      max-height: 310px;
+      overflow-y: auto;
+      padding-top: 2px;
+    }
+    .search-results.open {
+      display: flex;
+    }
+    .search-hit {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: var(--card-alt);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 7px 9px;
+    }
+    .search-hit-info {
+      flex: 1;
+      min-width: 0;
+      cursor: pointer;
+    }
+    .search-hit-name {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text);
+      line-height: 1.3;
+      word-break: break-word;
+    }
+    .search-hit-meta {
+      font-size: 0.68rem;
+      color: var(--muted);
+      margin-top: 2px;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-wrap: wrap;
+    }
+    .search-cat-tag {
+      background: rgba(56, 189, 248, 0.14);
+      color: var(--accent);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      border-radius: 999px;
+      padding: 1px 6px;
+      font-size: 0.64rem;
+      font-weight: 700;
+    }
+    .search-add-btn {
+      background: rgba(16, 185, 129, 0.16);
+      color: #6ee7b7;
+      border: 1px solid rgba(16, 185, 129, 0.45);
+      border-radius: 8px;
+      padding: 6px 9px;
+      font-size: 0.73rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .search-add-btn:active {
+      background: var(--green);
+      color: #052e16;
+    }
+    .search-empty {
+      font-size: 0.75rem;
+      color: var(--muted);
+      text-align: center;
+      padding: 8px 4px;
+    }
+    .search-more-hint {
+      font-size: 0.69rem;
+      color: var(--muted);
+      text-align: center;
+      padding: 3px 0 1px 0;
+    }
+
     /* Quick Bar (Alle auf/zu + Jump to Drinks/Summary) */
     .quick-nav {
       display: flex;
@@ -788,7 +926,7 @@
     <div class="header-top">
       <div class="app-title">
         <span>⚡ Protein-Rechner</span>
-        <span class="version-badge">v26</span>
+        <span class="version-badge">v27</span>
       </div>
       <div class="header-toggles">
         <label class="toggle-pill" id="trainingLabel" title="Garmin-Basis: Alltag Ø 2.150–2.300 kcal → Ziel 2.000 kcal | Training Ø 2.500–2.700 kcal → Ziel 2.350 kcal">
@@ -851,6 +989,16 @@
   </div>
 
   <div class="container">
+
+    <!-- GLOBALE SUCHLEISTE -->
+    <div class="search-wrap" id="searchWrap">
+      <div class="search-input-row">
+        <span class="search-icon">🔍</span>
+        <input type="search" id="globalSearchInput" class="search-input" placeholder="Eintrag suchen (z. B. Croissant, Leberwurst, Linsen, Bier...)" oninput="runGlobalSearch()" autocomplete="off">
+        <button type="button" id="searchClearBtn" class="search-clear-btn" onclick="clearGlobalSearch()" title="Suche leeren">×</button>
+      </div>
+      <div class="search-results" id="searchResultsBox"></div>
+    </div>
 
     <!-- SCHNELLNAVIGATION & ALLE AUF/ZU -->
     <div class="quick-nav">
@@ -1183,7 +1331,7 @@
   <div class="toast" id="toast" style="display: none;"></div>
 
   <script id="appDataScript">
-    // FEST HINTERLEGTE DATENBANK (VERSION 26 - INKL. PIKANTE SNACKS, BILLA LINSENCHIPS, NÜSSE & GETRÄNKE IN ML)
+    // FEST HINTERLEGTE DATENBANK (VERSION 27 - INKL. GLOBALER SUCHLEISTE & LANDHOF KALBSLEBERSTREICHWURST 25g)
     const DEFAULT_DB = {
       bread: [
         { id: "none", name: "— Bitte wählen —", p: 0, kcal: 0, f: 0, s: 0 },
@@ -1213,6 +1361,7 @@
         { id: "brunch_natur", group: "🧈 Butter & Frischkäse", name: "🥣 Brunch Natur / Klassisch (Portion ~30g)", p: 1.0, kcal: 70, f: 0, s: 0 },
         { id: "eiaufstrich", group: "🥗 Pikante Aufstriche & Pesto", name: "🥚🥣 Ei- oder Topfenaufstrich (Portion ~35g)", p: 4.5, kcal: 85, f: 0.2, s: 0.5 },
         { id: "thunfischaufstrich", group: "🥗 Pikante Aufstriche & Pesto", name: "🐟🥣 Thunfischaufstrich (Portion ~35g)", p: 5.5, kcal: 75, f: 0.2, s: 0.5 },
+        { id: "kalbsleberstreichwurst", group: "🥗 Pikante Aufstriche & Pesto", name: "🍖 Landhof Kalbsleberstreichwurst (1 Päckchen à 25g)", p: 3.0, kcal: 85, f: 0, s: 0, keywords: "leberwurst streichwurst leberpastete kalb landhof" },
         { id: "zzu_bohnennuss", group: "🥗 Pikante Aufstriche & Pesto", name: "🫘🥜 Zurück zum Ursprung Bohnen-Nuss-Aufstrich (~30g)", p: 2.5, kcal: 75, f: 1.8, s: 0.5 },
         { id: "hummus", group: "🥗 Pikante Aufstriche & Pesto", name: "🧆 Hummus (Portion ~25g)", p: 2.0, kcal: 60, f: 1.5, s: 0 },
         { id: "avocadocreme", group: "🥗 Pikante Aufstriche & Pesto", name: "🥑 Avocadocreme (Salz, Pfeffer, Zitrone ~35g)", p: 0.8, kcal: 65, f: 2.0, s: 0 },
@@ -1657,6 +1806,246 @@
       updateAll();
       const found = getMergedCategory("drink").find(x => x.id === itemId);
       showToast(`+${ml} ml ${found ? found.name.replace(/^\S+\s+/, "") : "Getränk"}`);
+    }
+
+    const SEARCH_CAT_META = {
+      bread:   { label: "2A) Brot",      cardId: "card-bread" },
+      spread:  { label: "2B) Aufstrich", cardId: "card-bread" },
+      topping: { label: "2C) Belag",     cardId: "card-bread" },
+      meal:    { label: "3) Gericht",    cardId: "card-meal" },
+      sweet:   { label: "4) Snack",      cardId: "card-sweet" },
+      fruit:   { label: "5A) Obst/Bowl", cardId: "card-produce" },
+      veg:     { label: "5B) Gemüse",    cardId: "card-produce" },
+      drink:   { label: "6) Getränk",    cardId: "card-drink" }
+    };
+
+    const BASIS_SEARCH_ITEMS = [
+      { id: "skyrG",       name: "🥣 Skyr natur",                   meta: "11,0 g P | 65 kcal /100g", addLabel: "+250g",   delta: 250, keywords: "joghurt frühstück bowl" },
+      { id: "topfenG",     name: "🥛 Magertopfen",                  meta: "12,5 g P | 70 kcal /100g", addLabel: "+85g",    delta: 85,  keywords: "quark topfen frühstück" },
+      { id: "cottageCups", name: "🧀 Cottage Cheese (Becher 200g)", meta: "25,0 g P | 180 kcal",      addLabel: "+1 B.",   delta: 1,   keywords: "körniger frischkäse hüttenkäse" },
+      { id: "isoScoops",   name: "🥤 ESN IsoClear Whey (Scoop)",    meta: "25,0 g P | 105 kcal",      addLabel: "+1 Sc.",  delta: 1,   keywords: "shake proteinpulver whey joker" },
+      { id: "eggCount",    name: "🥚 Eier (Größe S / M / L)",       meta: "5,5–7,5 g P | 65–90 kcal", addLabel: "+1 Ei",   delta: 1,   keywords: "ei eier rührei spiegelei omelett" }
+    ];
+
+    function normalizeSearch(str) {
+      const lower = (str || "").toLowerCase();
+      const expanded = lower
+        .replace(/ä/g, "ae")
+        .replace(/ö/g, "oe")
+        .replace(/ü/g, "ue")
+        .replace(/ß/g, "ss")
+        .replace(/é|è|ê/g, "e")
+        .replace(/à|á|â/g, "a");
+      const stripped = lower
+        .replace(/ä/g, "a")
+        .replace(/ö/g, "o")
+        .replace(/ü/g, "u")
+        .replace(/ß/g, "ss")
+        .replace(/é|è|ê/g, "e")
+        .replace(/à|á|â/g, "a");
+      return { expanded, stripped };
+    }
+
+    function getDefaultDrinkAddMl(itemId) {
+      if (itemId === "bier_maerzen" || itemId === "bier_alkoholfrei" || itemId === "radler" || itemId === "radler_sauer") return 500;
+      if (itemId === "aperol_spritz") return 200;
+      return 250;
+    }
+
+    function quickAddSlotItem(cat, itemId, qty) {
+      if (cat === "drink") {
+        quickAddDrink(itemId, qty);
+        return;
+      }
+      if (!slotState[cat] || slotState[cat].length === 0) {
+        slotState[cat] = [{ itemId: "none", qty: 1 }];
+      }
+      const existing = slotState[cat].find(sl => sl.itemId === itemId);
+      const empty = slotState[cat].find(sl => sl.itemId === "none");
+      if (existing) {
+        existing.qty = Math.round((existing.qty + qty) * 100) / 100;
+      } else if (empty) {
+        empty.itemId = itemId;
+        empty.qty = qty;
+      } else {
+        slotState[cat].push({ itemId: itemId, qty: qty });
+      }
+      renderSlots();
+      updateAll();
+      const found = getMergedCategory(cat).find(x => x.id === itemId);
+      const cleanName = found ? found.name.replace(/^[\p{Extended_Pictographic}\uFE0F\u200D\s]+/u, "") : "Eintrag";
+      showToast(`+${qty}x ${cleanName}`);
+    }
+
+    function clearGlobalSearch() {
+      const inp = document.getElementById("globalSearchInput");
+      const box = document.getElementById("searchResultsBox");
+      const clr = document.getElementById("searchClearBtn");
+      if (inp) inp.value = "";
+      if (box) {
+        box.innerHTML = "";
+        box.classList.remove("open");
+      }
+      if (clr) clr.classList.remove("visible");
+    }
+
+    function runGlobalSearch() {
+      const inp = document.getElementById("globalSearchInput");
+      const box = document.getElementById("searchResultsBox");
+      const clr = document.getElementById("searchClearBtn");
+      if (!inp || !box) return;
+
+      const rawQ = inp.value.trim();
+      if (clr) clr.classList.toggle("visible", rawQ.length > 0);
+
+      if (rawQ.length === 0) {
+        box.innerHTML = "";
+        box.classList.remove("open");
+        return;
+      }
+
+      const rawTokens = rawQ.split(/\s+/).filter(Boolean);
+      const tokenForms = rawTokens.map(t => normalizeSearch(t));
+
+      const hits = [];
+
+      // 1) Basis items (Section 1)
+      BASIS_SEARCH_ITEMS.forEach(b => {
+        const hay = normalizeSearch(`${b.name} ${b.keywords || ""} basis milchprodukte eier`);
+        const nameNorm = normalizeSearch(b.name);
+        const matchesAll = tokenForms.every(tf =>
+          hay.expanded.includes(tf.expanded) || hay.stripped.includes(tf.stripped)
+        );
+        if (matchesAll) {
+          const inName = tokenForms.every(tf =>
+            nameNorm.expanded.includes(tf.expanded) || nameNorm.stripped.includes(tf.stripped)
+          );
+          hits.push({
+            score: inName ? 1 : 3,
+            type: "basis",
+            id: b.id,
+            name: b.name,
+            catLabel: "1) Basis",
+            cardId: "card-basis",
+            meta: b.meta,
+            addLabel: b.addLabel,
+            delta: b.delta
+          });
+        }
+      });
+
+      // 2) All slot categories (incl. custom items)
+      CATEGORIES.forEach(cat => {
+        const catInfo = SEARCH_CAT_META[cat] || { label: cat, cardId: "card-meal" };
+        const isDrink = cat === "drink";
+        getMergedCategory(cat).forEach(item => {
+          if (item.id === "none") return;
+          const hay = normalizeSearch(`${item.name} ${item.group || ""} ${item.keywords || ""} ${catInfo.label}`);
+          const nameNorm = normalizeSearch(item.name);
+          const matchesAll = tokenForms.every(tf =>
+            hay.expanded.includes(tf.expanded) || hay.stripped.includes(tf.stripped)
+          );
+          if (matchesAll) {
+            const inName = tokenForms.every(tf =>
+              nameNorm.expanded.includes(tf.expanded) || nameNorm.stripped.includes(tf.stripped)
+            );
+            const firstToken = tokenForms[0];
+            const cleanNameStart = normalizeSearch(item.name.replace(/^[\p{Extended_Pictographic}\uFE0F\u200D\s]+/u, ""));
+            const startsWith = cleanNameStart.expanded.startsWith(firstToken.expanded) || cleanNameStart.stripped.startsWith(firstToken.stripped);
+            const score = startsWith ? 0 : (inName ? 1 : 2);
+            const mlDefault = isDrink ? getDefaultDrinkAddMl(item.id) : 1;
+            let meta = "";
+            if (isDrink) {
+              const parts = [];
+              if (item.p > 0) parts.push(`${item.p}g P`);
+              parts.push(`${item.kcal} kcal`);
+              if (item.s > 0) parts.push(`${item.s}g Z`);
+              meta = `${parts.join(" | ")} /100ml`;
+            } else {
+              meta = `${item.p} g P | ${item.kcal} kcal`;
+              if (item.f > 0) meta += ` · 🌾${item.f}g`;
+              if (item.s > 0) meta += ` · 🍬${item.s}g`;
+            }
+            hits.push({
+              score: score,
+              type: "slot",
+              cat: cat,
+              id: item.id,
+              name: item.name,
+              catLabel: catInfo.label,
+              cardId: catInfo.cardId,
+              meta: meta,
+              addLabel: isDrink ? `+${mlDefault} ml` : "+1",
+              qty: mlDefault
+            });
+          }
+        });
+      });
+
+      hits.sort((a, b) => a.score - b.score || a.name.localeCompare(b.name, "de"));
+
+      box.innerHTML = "";
+      box.classList.add("open");
+
+      if (hits.length === 0) {
+        box.innerHTML = `<div class="search-empty">Kein Treffer für „${rawQ.replace(/</g, "&lt;")}“ – ggf. in Karte 7 frei eintragen oder in Karte 8 speichern.</div>`;
+        return;
+      }
+
+      const maxShow = 12;
+      hits.slice(0, maxShow).forEach(h => {
+        const row = document.createElement("div");
+        row.className = "search-hit";
+
+        const info = document.createElement("div");
+        info.className = "search-hit-info";
+        info.title = "Zur passenden Karte springen";
+        info.onclick = () => {
+          clearGlobalSearch();
+          jumpToCard(h.cardId);
+        };
+
+        const nameDiv = document.createElement("div");
+        nameDiv.className = "search-hit-name";
+        nameDiv.textContent = h.name;
+
+        const metaDiv = document.createElement("div");
+        metaDiv.className = "search-hit-meta";
+        const tagSpan = document.createElement("span");
+        tagSpan.className = "search-cat-tag";
+        tagSpan.textContent = h.catLabel;
+        const valSpan = document.createElement("span");
+        valSpan.textContent = h.meta;
+        metaDiv.appendChild(tagSpan);
+        metaDiv.appendChild(valSpan);
+
+        info.appendChild(nameDiv);
+        info.appendChild(metaDiv);
+
+        const addBtn = document.createElement("button");
+        addBtn.type = "button";
+        addBtn.className = "search-add-btn";
+        addBtn.textContent = h.addLabel;
+        addBtn.onclick = () => {
+          if (h.type === "basis") {
+            stepVal(h.id, h.delta);
+            showToast(`${h.addLabel} ${h.name.replace(/^[\p{Extended_Pictographic}\uFE0F\u200D\s]+/u, "")}`);
+          } else {
+            quickAddSlotItem(h.cat, h.id, h.qty);
+          }
+        };
+
+        row.appendChild(info);
+        row.appendChild(addBtn);
+        box.appendChild(row);
+      });
+
+      if (hits.length > maxShow) {
+        const more = document.createElement("div");
+        more.className = "search-more-hint";
+        more.textContent = `+ ${hits.length - maxShow} weitere Treffer – Suchbegriff verfeinern`;
+        box.appendChild(more);
+      }
     }
 
     function formatOptionLabel(cat, opt) {
@@ -2365,6 +2754,7 @@
         drink: [{ itemId: "none", qty: 250 }]
       };
       closeSummaryBox();
+      clearGlobalSearch();
       renderSlots();
       updateAll();
       showToast("Tag zurückgesetzt!");
@@ -2454,7 +2844,7 @@
 
       const drMl = Math.round(calcCategoryTotals("drink").ml);
       const drStr = drMl > 0 ? ` | 🥤 Getränke: ${drMl} ml` : "";
-      const text = `📊 Tagesbilanz Protein-Rechner v26 (${dateStr} | ${dayModeStr}):\n• Protein: ${p} (Ziel: 110–130 g)\n• Kalorien: ${k} kcal\n• 🌾 Ballaststoffe: ${fib} | 🍬 Freier Zucker: ${sug}${drStr}\n• ${creat} | ${magn}${details}`;
+      const text = `📊 Tagesbilanz Protein-Rechner v27 (${dateStr} | ${dayModeStr}):\n• Protein: ${p} (Ziel: 110–130 g)\n• Kalorien: ${k} kcal\n• 🌾 Ballaststoffe: ${fib} | 🍬 Freier Zucker: ${sug}${drStr}\n• ${creat} | ${magn}${details}`;
 
       const copiedSync = legacyCopy(text);
 
@@ -2498,6 +2888,15 @@
         const card = cloneDoc.getElementById(id);
         if (card) card.classList.remove("collapsed");
       });
+      const searchInp = cloneDoc.getElementById("globalSearchInput");
+      if (searchInp) searchInp.setAttribute("value", "");
+      const searchBox = cloneDoc.getElementById("searchResultsBox");
+      if (searchBox) {
+        searchBox.innerHTML = "";
+        searchBox.classList.remove("open");
+      }
+      const searchClr = cloneDoc.getElementById("searchClearBtn");
+      if (searchClr) searchClr.classList.remove("visible");
       const toastEl = cloneDoc.getElementById("toast");
       if (toastEl) toastEl.style.display = "none";
 
@@ -2523,7 +2922,7 @@
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url;
-      a.download = "proteinrechner-v26.html";
+      a.download = "proteinrechner-v27.html";
       document.body.appendChild(a);
       a.click();
       document.body.removeChild(a);
