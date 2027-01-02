@@ -8,10 +8,10 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="Protein">
   <meta name="application-name" content="Protein">
-  <title>Protein-Rechner v27</title>
+  <title>Protein-Rechner v28</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='112' fill='%230f172a'/%3E%3Crect x='24' y='24' width='464' height='464' rx='92' fill='%231e293b' stroke='%2338bdf8' stroke-width='12'/%3E%3Cpath d='M288 72L136 280h112l-24 160 152-208H264z' fill='%2310b981'/%3E%3C/svg%3E">
   <link rel="apple-touch-icon" id="appleTouchIcon" href="">
-  <link rel="manifest" id="pwaManifestLink" href="data:application/manifest+json;charset=utf-8,%7B%22name%22%3A%22Protein-Rechner%20v27%22%2C%22short_name%22%3A%22Protein%22%2C%22start_url%22%3A%22.%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%230f172a%22%2C%22theme_color%22%3A%22%230f172a%22%2C%22orientation%22%3A%22portrait%22%2C%22icons%22%3A%5B%7B%22src%22%3A%22data%3Aimage%2Fsvg%2Bxml%2C%253Csvg%2520xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%2520viewBox%3D%270%25200%2520512%2520512%27%253E%253Crect%2520width%3D%27512%27%2520height%3D%27512%27%2520rx%3D%27112%27%2520fill%3D%27%25230f172a%27%2F%253E%253Crect%2520x%3D%2724%27%2520y%3D%2724%27%2520width%3D%27464%27%2520height%3D%27464%27%2520rx%3D%2792%27%2520fill%3D%27%25231e293b%27%2520stroke%3D%27%252338bdf8%27%2520stroke-width%3D%2712%27%2F%253E%253Cpath%2520d%3D%27M288%252072L136%2520280h112l-24%2520160%2520152-208H264z%27%2520fill%3D%27%252310b981%27%2F%253E%253C%2Fsvg%253E%22%2C%22sizes%22%3A%22512x512%22%2C%22type%22%3A%22image%2Fsvg%2Bxml%22%2C%22purpose%22%3A%22any%20maskable%22%7D%5D%7D">
+  <link rel="manifest" id="pwaManifestLink" href="data:application/manifest+json;charset=utf-8,%7B%22name%22%3A%22Protein-Rechner%20v28%22%2C%22short_name%22%3A%22Protein%22%2C%22start_url%22%3A%22.%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%230f172a%22%2C%22theme_color%22%3A%22%230f172a%22%2C%22orientation%22%3A%22portrait%22%2C%22icons%22%3A%5B%7B%22src%22%3A%22data%3Aimage%2Fsvg%2Bxml%2C%253Csvg%2520xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%2520viewBox%3D%270%25200%2520512%2520512%27%253E%253Crect%2520width%3D%27512%27%2520height%3D%27512%27%2520rx%3D%27112%27%2520fill%3D%27%25230f172a%27%2F%253E%253Crect%2520x%3D%2724%27%2520y%3D%2724%27%2520width%3D%27464%27%2520height%3D%27464%27%2520rx%3D%2792%27%2520fill%3D%27%25231e293b%27%2520stroke%3D%27%252338bdf8%27%2520stroke-width%3D%2712%27%2F%253E%253Cpath%2520d%3D%27M288%252072L136%2520280h112l-24%2520160%2520152-208H264z%27%2520fill%3D%27%252310b981%27%2F%253E%253C%2Fsvg%253E%22%2C%22sizes%22%3A%22512x512%22%2C%22type%22%3A%22image%2Fsvg%2Bxml%22%2C%22purpose%22%3A%22any%20maskable%22%7D%5D%7D">
   <style>
     :root {
       --bg: #0f172a;
@@ -926,7 +926,7 @@
     <div class="header-top">
       <div class="app-title">
         <span>⚡ Protein-Rechner</span>
-        <span class="version-badge">v27</span>
+        <span class="version-badge">v28</span>
       </div>
       <div class="header-toggles">
         <label class="toggle-pill" id="trainingLabel" title="Garmin-Basis: Alltag Ø 2.150–2.300 kcal → Ziel 2.000 kcal | Training Ø 2.500–2.700 kcal → Ziel 2.350 kcal">
@@ -1311,6 +1311,7 @@
         <button class="btn btn-green" onclick="copySummary()">📋 Bilanz kopieren</button>
         <button class="btn btn-danger" onclick="resetDay()">🔄 Tag nullen</button>
         <button class="btn full-width" onclick="exportHTML()">💾 App inkl. eigener Gerichte als HTML speichern</button>
+        <button class="btn full-width" onclick="copyCustomBackup()">📋 Eigene Bausteine kopieren (Backup / Chat)</button>
       </div>
       <div class="health-info-note">
         ℹ️ <strong>Gesundheits-Logik:</strong> Ganzes Obst (Apfel, Beeren etc.) und ungesüßte Milchprodukte zählen mit <strong>0 g freiem Zucker</strong>. Gezählt wird nur zugesetzter/freier Zucker (Süßes, Gebäck, Honig, Marmelade, Nutella).
@@ -1331,7 +1332,7 @@
   <div class="toast" id="toast" style="display: none;"></div>
 
   <script id="appDataScript">
-    // FEST HINTERLEGTE DATENBANK (VERSION 27 - INKL. GLOBALER SUCHLEISTE & LANDHOF KALBSLEBERSTREICHWURST 25g)
+    // FEST HINTERLEGTE DATENBANK (VERSION 28 - INKL. SCHINKENFLECKERL FAMILIENREZEPT, NOUGAT BERGER, ILDEFONSO, FERRERO KÜSSCHEN, RINDSSUPPE & EXPORT-FIX)
     const DEFAULT_DB = {
       bread: [
         { id: "none", name: "— Bitte wählen —", p: 0, kcal: 0, f: 0, s: 0 },
@@ -1404,6 +1405,7 @@
         { id: "kasnocken_norm", group: "📖 Kochbuch: Pasta, Risotto & Nockerl", name: "📖🧀 Pfannen-Kasnocken (Bergkäse & Erzherzog Johann, 40% Pfanne ~420g)", p: 42.0, kcal: 940, f: 3.0, s: 0 },
         { id: "schinkenfleckerl_kaese", group: "📖 Kochbuch: Pasta, Risotto & Nockerl", name: "📖🧀 Pfannen-Schinkenfleckerl (100g Schinken, Bergkäse & Sauerrahm-Ei, 40% Pfanne ~420g)", p: 40.0, kcal: 765, f: 3.0, s: 0 },
         { id: "schinkenfleckerl_klassisch", group: "📖 Kochbuch: Pasta, Risotto & Nockerl", name: "📖🥓 Schinkenfleckerl klassisch (100g Schinken, Sauerrahm & Ei, ohne Käse, 40% Pfanne ~380g)", p: 30.0, kcal: 620, f: 3.0, s: 0 },
+        { id: "schinkenfleckerl_familie", group: "📖 Kochbuch: Pasta, Risotto & Nockerl", name: "🍝🍖 Schinkenfleckerl Familienrezept", p: 29.5, kcal: 590, f: 9.6, s: 0, keywords: "schinkenfleckerl familienrezept pasta auflauf" },
         { id: "cannelloni", group: "📖 Kochbuch: Pasta, Risotto & Nockerl", name: "📖🧀 Spinat-Feta-Cannelloni überbacken (ca. 4 Rollen ~420g)", p: 38.0, kcal: 680, f: 6.0, s: 1.5, veg: true },
         { id: "thunfisch_nudeln", group: "📖 Kochbuch: Pasta, Risotto & Nockerl", name: "📖🐟 Cremige Thunfisch-Karotten-Pasta mit Dill & Zitrone (40% Pfanne ~455g)", p: 33.9, kcal: 685, f: 5.5, s: 0, veg: true },
         { id: "gorgonzola", group: "📖 Kochbuch: Pasta, Risotto & Nockerl", name: "📖🧀 Pasta mit Gorgonzola-Schnittlauch-Soße (Cremefine 15%, 40% Pfanne ~385g)", p: 27.2, kcal: 735, f: 3.2, s: 0 },
@@ -1446,7 +1448,9 @@
         { id: "erbsensuppe_w", group: "🥗 Suppen & Salate", name: "📖🟢 Samtige Erbsencremesuppe mit 1 Frankfurter (40% Topf + 60g Würstel)", p: 20.3, kcal: 477, f: 7.5, s: 0, veg: true },
         { id: "erbsensuppe_pur", group: "🥗 Suppen & Salate", name: "📖🟢 Samtige Erbsencremesuppe pur (ohne Würstel, 40% Topf ~450ml)", p: 12.8, kcal: 315, f: 7.5, s: 0, veg: true },
         { id: "zucchinisuppe", group: "🥗 Suppen & Salate", name: "📖🥒 Samtige Zucchinicremesuppe (1 Teller ~350ml)", p: 4.5, kcal: 170, f: 3.0, s: 0, veg: true },
-        { id: "gemuesesuppe", group: "🥗 Suppen & Salate", name: "📖🥕 Klassische Gemüsesuppe mit Kartoffeln (1 Teller ~350ml)", p: 3.0, kcal: 105, f: 4.0, s: 0, veg: true }
+        { id: "gemuesesuppe", group: "🥗 Suppen & Salate", name: "📖🥕 Klassische Gemüsesuppe mit Kartoffeln (1 Teller ~350ml)", p: 3.0, kcal: 105, f: 4.0, s: 0, veg: true },
+        { id: "rindssuppe_klar", group: "🥗 Suppen & Salate", name: "📖🍲 Klassische Rindssuppe klar (pur, 1 Teller ~350ml, o. Einlage)", p: 3.5, kcal: 50, f: 0, s: 0, keywords: "rindsuppe rindssuppe brühe bouillon kraftbrühe markknochen" },
+        { id: "rindssuppe_fleisch", group: "🥗 Suppen & Salate", name: "📖🥩 Rindssuppe mit Kochfleisch & Gemüse (1/4 Topf ~350ml + ~70g gek. Fleisch)", p: 23.5, kcal: 220, f: 2.0, s: 0, veg: true, keywords: "rindsuppe rindssuppe kochfleisch markknochen wurzelgemüse brühe" }
       ],
       sweet: [
         { id: "none", name: "— Snack / Chips / Riegel / Mehlspeise wählen —", p: 0, kcal: 0, f: 0, s: 0 },
@@ -1492,7 +1496,10 @@
         { id: "weihnachtskeks_klassisch", group: "🍫 Schokolade, Kekse & Lebkuchen", name: "🍪⭐ Weihnachtskeks klassisch (Vanillekipferl, Ausstechkeks, Mürbteig ~12g)", p: 0.8, kcal: 60, f: 0.4, s: 3.5 },
         { id: "weihnachtskeks_gefuellt", group: "🍫 Schokolade, Kekse & Lebkuchen", name: "🍪🍫 Weihnachtskeks gefüllt / Schoko (Spitzbuben, Ischler, Rumkugel ~18g)", p: 1.1, kcal: 85, f: 0.6, s: 5.5 },
         { id: "manner_2", group: "🍫 Schokolade, Kekse & Lebkuchen", name: "🍫🩷 Manner Schnitten (2 Stück ~15g)", p: 1.0, kcal: 75, f: 0.5, s: 6.5 },
-        { id: "schoko_ripperl", group: "🍫 Schokolade, Kekse & Lebkuchen", name: "🍫🖤 Dunkle Schokolade (1 Ripperl ~12g)", p: 0.8, kcal: 60, f: 1.2, s: 3.0 }
+        { id: "schoko_ripperl", group: "🍫 Schokolade, Kekse & Lebkuchen", name: "🍫🖤 Dunkle Schokolade (1 Ripperl ~12g)", p: 0.8, kcal: 60, f: 1.2, s: 3.0 },
+        { id: "nougat_berger", group: "🍫 Schokolade, Kekse & Lebkuchen", name: "🍫 Nougat Berger", p: 1.0, kcal: 56, f: 0.5, s: 4.2, keywords: "nougat berger schokolade praline konfekt" },
+        { id: "ildefonso", group: "🍫 Schokolade, Kekse & Lebkuchen", name: "🍫 Ildefonso", p: 0.5, kcal: 46, f: 0.3, s: 3.7, keywords: "ildefonso nougat schokolade praline konfekt" },
+        { id: "ferrero_kuesschen_dunkel", group: "🍫 Schokolade, Kekse & Lebkuchen", name: "🍫🌰 Ferrero Küsschen dunkel", p: 0.7, kcal: 56, f: 0.5, s: 2.9, keywords: "ferrero küsschen kuesschen dunkel zartbitter haselnuss schokolade praline" }
       ],
       fruit: [
         { id: "none", name: "— Obst / Beeren / Bowl-Topping wählen —", p: 0, kcal: 0, f: 0, s: 0 },
@@ -2673,7 +2680,12 @@
               lower.includes("mango getrocknet") ||
               lower.includes("hascheehörnchen") ||
               lower.includes("ultra dark") ||
-              lower.includes("sellerie");
+              lower.includes("sellerie") ||
+              lower.includes("schinkenfleckerl familienrezept") ||
+              lower.includes("nougat berger") ||
+              lower.includes("ildefonso") ||
+              lower.includes("ferrero küsschen dunkel") ||
+              lower.includes("ferrero kuesschen dunkel");
             if (!isMigrated) {
               mergedMap.set(item.id, { f: 0, s: 0, ...item });
             }
@@ -2844,7 +2856,7 @@
 
       const drMl = Math.round(calcCategoryTotals("drink").ml);
       const drStr = drMl > 0 ? ` | 🥤 Getränke: ${drMl} ml` : "";
-      const text = `📊 Tagesbilanz Protein-Rechner v27 (${dateStr} | ${dayModeStr}):\n• Protein: ${p} (Ziel: 110–130 g)\n• Kalorien: ${k} kcal\n• 🌾 Ballaststoffe: ${fib} | 🍬 Freier Zucker: ${sug}${drStr}\n• ${creat} | ${magn}${details}`;
+      const text = `📊 Tagesbilanz Protein-Rechner v28 (${dateStr} | ${dayModeStr}):\n• Protein: ${p} (Ziel: 110–130 g)\n• Kalorien: ${k} kcal\n• 🌾 Ballaststoffe: ${fib} | 🍬 Freier Zucker: ${sug}${drStr}\n• ${creat} | ${magn}${details}`;
 
       const copiedSync = legacyCopy(text);
 
@@ -2869,6 +2881,45 @@
         if (statusEl) statusEl.textContent = copiedSync ? "✅ In Zwischenablage kopiert:" : "📋 Text markiert (bitte Kopieren wählen):";
         if (outTa && !copiedSync) { outTa.focus(); outTa.select(); }
         showToast(copiedSync ? "Bilanz in Zwischenablage kopiert!" : "Text unten zum Kopieren bereit!");
+      }
+    }
+
+    function copyCustomBackup() {
+      if (!customItems || customItems.length === 0) {
+        showToast("Keine eigenen Bausteine gespeichert!");
+        return;
+      }
+      const lines = customItems.map(it => {
+        const unit = it.cat === "drink" ? " /100ml" : "";
+        return `• [${it.cat}] ${it.name} — ${it.p}g P | ${it.kcal} kcal | 🌾${it.f || 0}g | 🍬${it.s || 0}g${unit}`;
+      });
+      const text = `⭐ Eigene Bausteine (Protein-Rechner v28, ${getFormattedDate()}):\n` +
+        lines.join("\n") +
+        `\n\n--- JSON ---\n` +
+        JSON.stringify(customItems, null, 2);
+
+      const copiedSync = legacyCopy(text);
+      const box = document.getElementById("summaryBox");
+      const outTa = document.getElementById("summaryTextarea");
+      const statusEl = document.getElementById("summaryBoxStatus");
+      if (box && outTa) {
+        box.style.display = "block";
+        outTa.value = text;
+        box.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      }
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).then(() => {
+          if (statusEl) statusEl.textContent = "✅ Eigene Bausteine kopiert:";
+          showToast("Eigene Bausteine kopiert!");
+        }).catch(() => {
+          if (statusEl) statusEl.textContent = copiedSync ? "✅ Eigene Bausteine kopiert:" : "📋 Text markiert (bitte Kopieren wählen):";
+          if (outTa) { outTa.focus(); outTa.select(); }
+          showToast(copiedSync ? "Eigene Bausteine kopiert!" : "Text unten markiert!");
+        });
+      } else {
+        if (statusEl) statusEl.textContent = copiedSync ? "✅ Eigene Bausteine kopiert:" : "📋 Text markiert (bitte Kopieren wählen):";
+        if (outTa && !copiedSync) { outTa.focus(); outTa.select(); }
+        showToast(copiedSync ? "Eigene Bausteine kopiert!" : "Text unten bereit!");
       }
     }
 
@@ -2900,9 +2951,9 @@
       const toastEl = cloneDoc.getElementById("toast");
       if (toastEl) toastEl.style.display = "none";
 
-      ["skyrG", "topfenG", "cottageCups", "isoScoops", "eggCount", "freeProt", "freeKcal", "freeFiber", "freeSugar"].forEach(id => {
+      ["skyrG", "topfenG", "cottageCups", "isoScoops", "eggCount", "freeProt", "freeKcal", "freeFiber", "freeSugar", "customName", "customProt", "customKcal", "customFiber", "customSugar"].forEach(id => {
         const el = cloneDoc.getElementById(id);
-        if (el) el.setAttribute("value", "0");
+        if (el) el.setAttribute("value", ["customName", "customProt", "customKcal", "customFiber", "customSugar"].includes(id) ? "" : "0");
       });
       ["creatineCheck", "magnesiumCheck", "trainingCheck"].forEach(id => {
         const el = cloneDoc.getElementById(id);
@@ -2911,23 +2962,57 @@
 
       const scriptEl = cloneDoc.getElementById("appDataScript");
       if (scriptEl) {
+        const bakedJson = JSON.stringify(customItems);
         scriptEl.textContent = scriptEl.textContent.replace(
           /const BAKED_CUSTOM_ITEMS = \[[\s\S]*?\];/,
-          `const BAKED_CUSTOM_ITEMS = ${JSON.stringify(customItems)};`
+          () => `const BAKED_CUSTOM_ITEMS = ${bakedJson};`
         );
       }
 
+      const fileName = "proteinrechner-v28.html";
       const finalHtml = "<!DOCTYPE html>\n" + cloneDoc.outerHTML;
       const blob = new Blob([finalHtml], { type: "text/html;charset=utf-8" });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = "proteinrechner-v27.html";
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
-      URL.revokeObjectURL(url);
-      showToast("HTML-Backup heruntergeladen!");
+
+      const triggerDownload = () => {
+        try {
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement("a");
+          a.href = url;
+          a.download = fileName;
+          a.rel = "noopener";
+          a.style.display = "none";
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          // Verzögertes Freigeben, damit mobile Browser (Android/iOS) den Download nicht abbrechen
+          setTimeout(() => URL.revokeObjectURL(url), 15000);
+          showToast("HTML-Backup gestartet!");
+        } catch (err) {
+          copyCustomBackup();
+          showToast("Download blockiert – Bausteine als Text kopiert!");
+        }
+      };
+
+      // In installierten Web-Apps (PWA standalone) blockieren iOS/Android oft a.download → natives Teilen-Menü nutzen
+      const isStandalone = (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches) || window.navigator.standalone === true;
+      if (isStandalone && typeof File !== "undefined" && navigator.canShare && navigator.share) {
+        try {
+          const shareFile = new File([blob], fileName, { type: "text/html" });
+          if (navigator.canShare({ files: [shareFile] })) {
+            navigator.share({
+              files: [shareFile],
+              title: "Protein-Rechner v28 Backup"
+            }).then(() => {
+              showToast("HTML-Backup geteilt / gespeichert!");
+            }).catch((err) => {
+              if (err && err.name === "AbortError") return;
+              triggerDownload();
+            });
+            return;
+          }
+        } catch (e) {}
+      }
+      triggerDownload();
     }
 
     initPWA();
